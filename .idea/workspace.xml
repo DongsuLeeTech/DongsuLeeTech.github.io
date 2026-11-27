@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="52bf3f7c-e7ba-4b2e-9dc7-63c96e317e4e" name="Changes" comment="Update">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="52bf3f7c-e7ba-4b2e-9dc7-63c96e317e4e" name="Changes" comment="Update" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -33,6 +31,7 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/outdatated.html" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/blog/lazy-borrowed-recipe/recipes/app.css" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/blog/marl-goldilocks/index.html" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/projects/IWoL/index.html" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/blog/lazy-borrowed-recipe/index.html" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/blog/fast-and-expressive-mac/index.html" root0="FORCE_HIGHLIGHTING" />
@@ -55,7 +54,7 @@
     <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/data/CV" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/blog/marl-goldilocks/goldilocks" />
     <property name="node.js.detected.package.eslint" value="true" />
     <property name="node.js.detected.package.tslint" value="true" />
     <property name="node.js.selected.package.eslint" value="(autodetect)" />
@@ -65,13 +64,14 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/blog/marl-goldilocks/goldilocks" />
       <recent name="$PROJECT_DIR$/data/CV" />
       <recent name="$PROJECT_DIR$/images/profile" />
       <recent name="$PROJECT_DIR$/blog/lazy-borrowed-recipe/recipes" />
       <recent name="$PROJECT_DIR$/blog/lazy-borrowed-recipe" />
-      <recent name="$PROJECT_DIR$" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/blog/marl-goldilocks/assets" />
       <recent name="$PROJECT_DIR$/images/profile" />
       <recent name="$PROJECT_DIR$/blog/lazy-borrowed-recipe/assets" />
       <recent name="$PROJECT_DIR$/data/CV" />
@@ -188,20 +188,11 @@
       <workItem from="1790969069434" duration="1429000" />
       <workItem from="1791166038097" duration="1245000" />
       <workItem from="1791428516022" duration="2646000" />
-    </task>
-    <task id="LOCAL-00208" summary="Update">
-      <created>1762490028048</created>
-      <option name="number" value="00208" />
-      <option name="presentableId" value="LOCAL-00208" />
-      <option name="project" value="LOCAL" />
-      <updated>1762490028055</updated>
-    </task>
-    <task id="LOCAL-00209" summary="Update">
-      <created>1762490563888</created>
-      <option name="number" value="00209" />
-      <option name="presentableId" value="LOCAL-00209" />
-      <option name="project" value="LOCAL" />
-      <updated>1762490563890</updated>
+      <workItem from="1791948038878" duration="2293000" />
+      <workItem from="1792529483448" duration="596000" />
+      <workItem from="1792939287189" duration="658000" />
+      <workItem from="1792945881121" duration="13000" />
+      <workItem from="1795643746400" duration="4097000" />
     </task>
     <task id="LOCAL-00210" summary="Update">
       <created>1762490829188</created>
@@ -532,7 +523,21 @@
       <option name="project" value="LOCAL" />
       <updated>1791574515504</updated>
     </task>
-    <option name="localTasksCounter" value="257" />
+    <task id="LOCAL-00257" summary="Update">
+      <created>1791948157200</created>
+      <option name="number" value="00257" />
+      <option name="presentableId" value="LOCAL-00257" />
+      <option name="project" value="LOCAL" />
+      <updated>1791948157213</updated>
+    </task>
+    <task id="LOCAL-00258" summary="Update">
+      <created>1791948289342</created>
+      <option name="number" value="00258" />
+      <option name="presentableId" value="LOCAL-00258" />
+      <option name="project" value="LOCAL" />
+      <updated>1791948289344</updated>
+    </task>
+    <option name="localTasksCounter" value="259" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

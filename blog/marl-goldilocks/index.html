@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <script async="" src="goldilocks/js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-3LQTW4VHRT');
+    </script>
+
+    <title>Fully decentralized is not essential for MARL</title>
+    <meta name="author" content="Dongsu Lee">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=DM+Sans:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="https://dongsuleetech.github.io/images/favicon/Ds.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://dongsuleetech.github.io/images/favicon/Ds.png">
+
+    <script src="goldilocks/jquery.min.js"></script>
+    <script src="goldilocks/bootstrap.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            loader: {load: ['[tex]/color']},
+            tex: {packages: {'[+]': ['color']}}
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="goldilocks/app.js"></script>
+
+    <style>
+      /* === Theme Variables (matches main site) === */
+      :root {
+        --bg: #f3f1ec;
+        --bg-card: #ffffff;
+        --text-main: #35281f;
+        --text-muted: #7b6a5d;
+        --accent: #BF5700;
+        --accent-hover: #d66b00;
+        --border: rgba(0, 0, 0, 0.08);
+        --shadow: 0 14px 40px rgba(20, 24, 32, 0.08);
+        --frame-max-width: 860px;
+      }
+
+      body[data-theme="dark"] {
+        --bg: #191517;
+        --bg-card: #242024;
+        --text-main: #f1ede9;
+        --text-muted: #b5ada8;
+        --accent: #ffad5c;
+        --accent-hover: #ffc98d;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+      }
+
+      /* === Base === */
+      * { box-sizing: border-box; }
+      body {
+        font-family: 'Source Serif 4', serif;
+        background-color: var(--bg);
+        color: var(--text-main);
+        line-height: 1.6;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      /* === Main Content Card === */
+      #main {
+        max-width: var(--frame-max-width);
+        width: 100%;
+        margin: 28px auto 52px auto;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 32px 40px 42px;
+        transition: background-color 0.3s;
+      }
+      #main .row + .row { margin-top: 16px; }
+      @media (max-width: 768px) {
+        #main {
+          margin: 16px 12px 32px;
+          width: auto;
+          padding: 22px 18px 28px;
+        }
+      }
+
+      /* === Typography === */
+      h1 { color: var(--text-main); }
+      h2, h3, h4 { font-weight: 600; color: var(--text-main); }
+      h2 { font-size: 1.4em; margin-top: 36px; margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+      h3 { font-size: 1.2em; margin-top: 24px; margin-bottom: 6px; }
+      #main h1.text-title,
+      #main .author-list,
+      #main .demo-mono,
+      #main .demo-lbl,
+      #main .demo-gtitle,
+      #main .demo-rlbl,
+      #main .demo-clbl,
+      #main .demo-cv,
+      #main .demo-tbtn,
+      #main .demo-av,
+      #main .demo-info h4,
+      #main .demo-insight h4 {
+        font-family: 'PT Mono', monospace !important;
+      }
+      #main h2,
+      #main h3,
+      #main h4,
+      #main h5,
+      #main h6,
+      #main p,
+      #main li,
+      #main td,
+      #main th,
+      #main .text-caption-small {
+        font-family: 'Source Serif 4', serif;
+      }
+      #main .author-list,
+      #main .author-list li,
+      #main .author-list a,
+      #main .author-affil,
+      #main .author-date {
+        font-family: 'PT Mono', monospace !important;
+      }
+      p { margin-bottom: 0.95em; font-size: 1.03rem; color: var(--text-main); line-height: 1.82; }
+      li { font-size: 1.02rem; color: var(--text-main); margin-bottom: 6px; line-height: 1.8; }
+      #main h1.text-title {
+        font-weight: 700;
+        font-size: 1.6rem;
+        display: block;
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+      }
+      #main p {
+        text-align: justify;
+        text-justify: inter-word;
+        text-wrap: pretty;
+        hyphens: auto;
+      }
+      #main li {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+      }
+      #main p.text-center { text-align: center; }
+      #main .text-caption-small { font-size: 0.98rem; }
+      .title-row {
+        text-align: center;
+        clear: both;
+      }
+      .author-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: center;
+      }
+      .author-list li {
+        margin: 0;
+        font-size: 0.92rem;
+        line-height: 1.7;
+        list-style: none;
+        text-align: center !important;
+      }
+      .author-affil,
+      .author-date {
+        display: block;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      /* === Links === */
+      a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+      a:hover { color: var(--accent-hover); }
+      #main a, #main a:focus, #main a:visited { color: var(--accent); text-decoration: none; }
+      #main a:hover { color: var(--accent-hover); text-decoration: none; }
+      #main .author-list a,
+      #main .author-list a:visited,
+      #main .author-list a:focus { color: var(--text-main) !important; transition: color .15s ease-in-out; }
+      #main .author-list a:hover { color: var(--accent) !important; }
+      #main .author-list a.dongsu-link,
+      #main .author-list a.dongsu-link:visited,
+      #main .author-list a.dongsu-link:focus { color: var(--accent) !important; }
+      #main .author-list a.dongsu-link:hover { color: var(--accent-hover) !important; }
+
+      /* === Misc === */
+      #main img { border-radius: 10px; box-shadow: var(--shadow); }
+      pre.codebox-pre { background: #0f111a; color: #e6e9ef; border-radius: 8px; padding: 16px; overflow-x: auto; }
+      body[data-theme="dark"] pre.codebox-pre { background: #0b0d10; }
+      hr { border-top: 1px solid var(--border); }
+      #main .text-caption-small { color: var(--text-muted); }
+
+      /* === Theme Toggle === */
+      .theme-toggle {
+        position: sticky;
+        top: 12px;
+        margin-left: auto;
+        margin-bottom: 8px;
+        display: block;
+        width: fit-content;
+        border: 0;
+        background: transparent;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 5;
+      }
+
+      /* === Tables === */
+      .table-wrap {
+        overflow-x: auto;
+        margin: 28px 0;
+      }
+
+      table {
+        font-family: 'DM Sans', sans-serif;
+        font-size: 14px;
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        font-weight: 600;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-secondary);
+        background: var(--code-bg);
+      }
+
+      td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+      td.highlight {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* === Inline SVG figures === */
+      .fig-svg { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
+      .fig-svg text { font-family: 'DM Sans', sans-serif; }
+      .fig-svg .ink { fill: var(--text-main); }
+      .fig-svg .quiet { fill: var(--text-muted); }
+      .fig-svg .edge { stroke: var(--text-muted); fill: none; stroke-width: 1.25; }
+      .fig-svg .edge-fill { fill: var(--text-muted); }
+      .fig-svg .accent-box { fill: var(--accent); fill-opacity: 0.12; stroke: var(--accent); stroke-width: 2; }
+      .fig-svg .accent-bar { fill: var(--accent); fill-opacity: 0.35; stroke: var(--accent); stroke-width: 1.25; }
+      .fig-svg .env-box { fill: var(--border); stroke: var(--text-muted); stroke-width: 1.25; }
+      .fig-caption { display: block; font-size: 0.84rem; line-height: 1.55; text-align: center; color: var(--text-muted); margin-top: 6px; }
+      /* === CTME card figures (Option B style, animated) === */
+      :root {
+        --cf-card: #ffffff; --cf-stroke: rgba(0,0,0,0.10); --cf-chip: #ececec;
+        --cf-wire: #adadad; --cf-orange: #d5670c; --cf-blue: #0c9fd5; --cf-gray: #b4b4b4;
+      }
+      body[data-theme="dark"] {
+        --cf-card: #2a2529; --cf-stroke: rgba(255,255,255,0.12); --cf-chip: #3a3438;
+        --cf-wire: #7d757a; --cf-orange: #f39a4c; --cf-blue: #4cc3f0; --cf-gray: #6f686c;
+      }
+      .cf text { font-family: 'PT Mono', monospace; }
+      .cf .card { fill: var(--cf-card); stroke: var(--cf-stroke); stroke-width: 1; }
+      .cf .bar-g { fill: var(--cf-gray); } .cf .bar-o { fill: var(--cf-orange); } .cf .bar-b { fill: var(--cf-blue); }
+      .cf .t-title { font-size: 13px; font-weight: 700; fill: var(--text-main); }
+      .cf .t-body { font-size: 10.5px; fill: var(--text-muted); }
+      .cf .t-small { font-size: 10px; fill: var(--text-muted); }
+      .cf .t-tag { font-size: 10px; font-weight: 700; }
+      .cf .t-o { fill: var(--cf-orange); } .cf .t-b { fill: var(--cf-blue); } .cf .t-muted { fill: var(--text-muted); }
+      .cf .t-role { font-size: 15px; font-weight: 700; fill: var(--cf-blue); }
+      .cf .math { font-family: 'PT Mono', monospace; font-style: normal; font-size: 14px; fill: var(--text-main); }
+      .cf .math.small { font-size: 12px; }
+      .cf .mi { font-family: 'PT Mono', monospace; font-style: normal; }
+      .cf .sub { font-size: 0.7em; }
+      .cf .chip { fill: var(--cf-chip); stroke: transparent; stroke-width: 1.5; transition: stroke 0.25s; }
+      .cf .chip.on { stroke: var(--cf-orange); }
+      .cf .b-box { fill: var(--cf-blue); fill-opacity: 0.08; stroke: var(--cf-blue); stroke-width: 1; }
+      .cf .zchip { fill: var(--cf-blue); fill-opacity: 0.06; stroke: var(--cf-blue); stroke-opacity: 0.45; transition: fill-opacity 0.3s; }
+      .cf .zchip.on { fill-opacity: 0.28; }
+      .cf .wire { stroke: var(--cf-wire); stroke-width: 1.5; fill: none; }
+      .cf .wire-b { stroke: var(--cf-blue); stroke-dasharray: 4 4; }
+      .cf .flow { stroke-dasharray: 4 4; animation: cf-march 0.9s linear infinite; }
+      @keyframes cf-march { to { stroke-dashoffset: -8; } }
+      .cf .ah { fill: none; stroke: var(--cf-wire); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .cf .ah-b { stroke: var(--cf-blue); }
+      .cf .dot-o { fill: var(--cf-orange); } .cf .dot-b { fill: var(--cf-blue); }
+      .cf .track { fill: var(--cf-chip); }
+      .cf .prog { fill: var(--cf-blue); transform-box: fill-box; transform-origin: left center; transition: transform 0.5s linear; }
+      .cf .ph { fill: var(--text-muted); fill-opacity: 0.12; transition: x 0.25s; }
+      .cf .cell { opacity: 0.3; transition: opacity 0.2s; }
+      .cf .cell.now { opacity: 1; }
+      .cf .cell-o { fill: var(--cf-orange); }
+      .cf .cell-oo { fill: none; stroke: var(--cf-orange); stroke-width: 1.2; }
+      .cf .cell-b { fill: var(--cf-blue); }
+      .cf .cell-x { fill: none; stroke: var(--cf-wire); stroke-width: 1; stroke-dasharray: 2 2; }
+      .cf .t-ink { fill: var(--text-main); }
+      .cf .floor { fill: var(--cf-chip); fill-opacity: 0.45; }
+      .cf .shelf { fill: var(--cf-card); stroke: var(--cf-stroke); }
+      .cf .route { fill: none; stroke: var(--cf-wire); stroke-width: 1.4; stroke-dasharray: 3 4; opacity: 0.55; transition: opacity 0.3s; }
+      .cf .route.on { stroke: var(--cf-orange); stroke-dasharray: none; stroke-width: 2; opacity: 1; }
+      .cf .route.on-g { stroke: var(--text-muted); stroke-dasharray: none; stroke-width: 2; opacity: 1; }
+      .cf .zchip.sel { fill-opacity: 0.32; stroke-opacity: 1; }
+      .cf .cell-stale { fill: var(--cf-wire); fill-opacity: 0.6; }
+      .cf .cell.done { opacity: 1; }
+      .cf .sig { fill: var(--cf-blue); }
+      .cf .evt { stroke: var(--text-main); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.7; }
+      @media (prefers-reduced-motion: reduce) {
+        .cf .flow { animation: none; }
+        .cf .cell { opacity: 1; }
+      }
+      #main .sources li { font-size: 0.95rem; }
+    </style>
+
+</head>
+
+<body>
+<div class="container" id="main">
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    <div class="row title-row">
+        <div class="col-md-12">
+            <h1 class="text-title">
+                Fully decentralized is not essential for MARL
+            </h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <ul class="author-list">
+                <li>
+                    <a href="https://dongsuleetech.github.io/" class="dongsu-link">Dongsu Lee</a>
+                    <span class="author-affil">UT Austin</span>
+                    <span class="author-date">November 2026</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="row top15 bottom30">
+        <div class="col-md-12">
+
+            <!-- ======================== INTRO ======================== -->
+            <h3 class="text-title">
+                # Division of labour
+            </h3>
+            <p>
+                In 1776, Adam Smith wrote about a small <a href="https://en.wikipedia.org/wiki/Division_of_labour">pin factory</a>.
+                Ten workers made about 48,000 pins each day. Smith thought that one worker alone could not make 20.
+            </p>
+            <p>
+                The gain came from the division of the work.
+                The factory split the job into about 18 small operations, and each worker did one or two of them.
+                One person drew the wire, a second person cut it, and a third person made the point.
+            </p>
+            <div class="row">
+              <div class="col-md-12 no-padding-lr top15 bottom20">
+                  <p class="text-center" style="margin-bottom:6px;">
+                      <img src="assets/division-of-labour.jpg" style="width: 70%;" alt="Adam Smith's pin factory">
+                  </p>
+                  <span class="fig-caption">
+                      Figure 1. Ten workers, 18 operations, 48,000 pins each day.
+                  </span>
+              </div>
+            </div>
+            <p>
+                Look at what the workers did not do.
+                They did not watch each other at each moment.
+                They also did not agree on the plan for the day among themselves.
+                Someone who could see the full shop set the roles, and set them again when an order changed or a worker was absent.
+                Smith does not write about that person, but no factory operates without one.
+            </p>
+            <p>
+                Cooperative multi-agent reinforcement learning (MARL) has a different habit.
+                We train a team with full information about each agent.
+                Then, at test time, we remove all of that information, and each agent acts alone on what it can see.
+                The name of this recipe is <a href="https://arxiv.org/abs/1706.02275">centralized training with decentralized execution</a> (CTDE).
+                Almost all cooperative MARL research uses it,
+                from <a href="https://arxiv.org/abs/1705.08926">counterfactual critics</a>
+                to <a href="https://arxiv.org/abs/1706.05296">value</a> <a href="https://arxiv.org/abs/1803.11485">factorization</a>
+                and <a href="https://arxiv.org/abs/2103.01955">multi-agent PPO</a>.
+            </p>
+            <p>
+                I think this habit is wrong for the problems where MARL can be practical.
+                <b>If you can train a team centrally, you can usually also help it centrally while it works.</b>
+                In this post I explain why. I also describe a problem setting that keeps a small quantity of central help at test time.
+                We call it centralized training with mixed execution (CTME).
+            </p>
+
+            <!-- ======================== SECTION 1 ======================== -->
+            <h2>Is the team your problem or your tool?</h2>
+            <p>
+                The words "multi-agent" have two different meanings. People mix them, and I think that this causes much confusion.
+            </p>
+            <p>
+                In the first meaning, the multi-agent system is the <b>setup</b>. The world gives it to you.
+                An <a href="https://www.tesla.com/autopilot">autonomous</a> <a href="https://waymo.com/">car</a> drives among other cars, and you control only one of them, or a small group.
+                You cannot train the other drivers, and you cannot send them commands.
+                And so the important question is robustness: can your agent operate safely with partners that it did not see before?
+                This is almost a single-agent problem in a hard environment.
+                The research names for it are <a href="https://arxiv.org/abs/2003.02979">zero-shot coordination</a> and <a href="https://arxiv.org/abs/2202.10450">ad hoc teamwork</a>.
+            </p>
+            <p>
+                In the second meaning, the multi-agent system is the <b>solver</b>. You have a job, and you choose to give it to a team.
+                One very large agent could do the job in principle. But a team has more capacity, and it continues to work when one member fails.
+                Here you own all the agents. You designed them, you trained them, and you can see all of them during their work.
+            </p>
+            <div class="table-wrap">
+              <table class="post-table">
+                <thead>
+                  <tr><th></th><th>Team as Setup</th><th>Team as Solver</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Who controls the agents</td><td>You control one, or a few</td><td>You control all of them</td></tr>
+                  <tr><td>Main question</td><td>Is my agent robust to the other agents?</td><td>Does splitting the job across agents bring any benefit?</td></tr>
+                  <tr><td>Examples</td><td><a href="https://www.tesla.com/autopilot">Autonomous</a> <a href="https://waymo.com/">cars</a> in traffic</td><td><a href="https://en.wikipedia.org/wiki/Amazon_Robotics">Warehouse fleets</a>, <a href="https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/">cloud schedulers</a>, <a href="https://arxiv.org/abs/2308.08155">LLM agent teams</a></td></tr>
+                  <tr><td>Central view at test time</td><td>Not available</td><td>Available. The operator monitors the team.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>The remainder of this post is about the second group only.</p>
+
+            <!-- ======================== SECTION 2 ======================== -->
+            <h2>Where does learning fit?</h2>
+            <p>
+                A team that you use as a solver does not have to learn.
+                Planners and schedulers from operations research already operate many warehouses,
+                with no reinforcement learning at all.
+                So when is multi-agent <i>learning</i> worth its cost?
+            </p>
+            <p>
+                I think that the region is narrow. Learning is worth its cost when these three conditions are true:
+            </p>
+            <ul>
+                <li>One operator owns all the agents, gives them one shared goal, and can train them centrally.</li>
+                <li>The job is long, and the conditions change during it: new orders arrive, an aisle becomes blocked, a robot stops.</li>
+                <li>The local behavior is too complex to write by hand.</li>
+            </ul>
+            <p>
+                Look at the first condition. An operator who can train the team centrally can also monitor it at test time.
+                Thus the environment where MARL is practical has a center, during training and after it.
+            </p>
+
+            <!-- ======================== SECTION 3 ======================== -->
+            <h2>How decentralized execution became the default</h2>
+            <p>The history has three recipes.</p>
+            <p>
+                The first recipe was fully decentralized: decentralized training with <a href="https://arxiv.org/abs/2011.09533">decentralized execution</a> (DTDE).
+                Each agent learns alone and sees the other agents as a part of the environment. This is simple.
+                But the other agents also learn, so the environment changes under each learner, and the training is not stable.
+            </p>
+            <p>
+                The second recipe was fully centralized: centralized training with centralized execution (CTCE).
+                One policy controls all the agents as one body, so coordination is correct by construction.
+                But the number of joint actions grows exponentially with the size of the team.
+                Ten robots with five actions each have about ten million joint actions.
+            </p>
+            <p>
+                CTDE is the compromise. Train with all the information, then execute with local information only.
+                <a href="https://arxiv.org/abs/1706.02275">MADDPG</a>, <a href="https://arxiv.org/abs/1706.05296">VDN</a>, <a href="https://arxiv.org/abs/1803.11485">QMIX</a>, and <a href="https://arxiv.org/abs/2103.01955">MAPPO</a> all use this recipe. It made the training stable, and it kept each policy small.
+            </p>
+            <p>
+                CTDE was the correct model for its first problems.
+                The standard math model of cooperative MARL, the <a href="https://arxiv.org/abs/1301.3836">Dec-POMDP</a>, has decentralized execution in its definition.
+                For some real tasks, communication at test time is not possible or costs too much.
+            </p>
+            <p>
+                Then the constraint became a habit. Research effort went to better critics and better value factorization.
+                The benchmarks had fixed goals and short episodes, and they reported only the final return.
+                In such a benchmark, nobody sees what occurs when the goal changes at a long horizon.
+            </p>
+            <p>
+                I call this the decentralized dream. A team with no leader, where order comes only from local rules, is a beautiful idea.
+                But a warehouse operator has full telemetry of the fleet, and CTDE tells the operator to discard it at test time.
+                Nothing in the warehouse makes this necessary. We put it in the model.
+            </p>
+
+            <!-- ======================== SECTION 4 ======================== -->
+            <h2>Do you collaborate with the next department?</h2>
+            <p>
+                Here is a question for you. Do you collaborate with the people in the other departments of your organization?
+                I mean real collaboration: at each moment, you adjust your work to what the other person does at that moment.
+            </p>
+            <p>
+                Most of us do not. Two people who carry a sofa up the stairs collaborate. Most other shared work has a weaker form.
+                I find it useful to divide shared work into three levels.
+            </p>
+            <div class="table-wrap">
+              <table class="post-table">
+                <thead>
+                  <tr><th>Level</th><th>What the agents share</th><th>People</th><th>Robots</th><th>What it needs</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Coexistence</td><td>A space</td><td>Two teams that use the same meeting rooms</td><td>Robots in the same aisle</td><td>Do not collide</td></tr>
+                  <tr><td>Cooperation</td><td>A goal and a division of the work</td><td>Sales and engineering ship one product</td><td>A fleet that fills orders</td><td>Clear roles, updated from time to time</td></tr>
+                  <tr><td>Collaboration</td><td>Each moment of the task</td><td>Two people carry a sofa</td><td>Two arms lift one long beam</td><td>Feedback between the partners at each step</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+                The pin factory was cooperation. The worker who drew the wire did not adjust each movement to the worker who cut it.
+                They needed clear roles and a common speed.
+            </p>
+            <p>
+                For the solver problems, coexistence and cooperation are sufficient almost every time.
+                A warehouse robot must stay out of the path of the other robots, and it must know which order is its own.
+            </p>
+            <p>
+                The clearest example is <a href="https://arxiv.org/abs/1906.08291">multi-agent path finding</a> (MAPF), and in particular its
+                <a href="https://arxiv.org/abs/2005.07371">lifelong</a> version, where each robot gets a new goal as soon as it reaches the last one.
+                MAPF is coexistence and cooperation and nothing else: do not collide, and go to your own goal.
+                It also has the full CTME picture already. Central planners solve it well for small teams but scale badly,
+                while <a href="https://arxiv.org/abs/1809.03531">learned decentralized policies</a> scale well but have no way to recover when the plan goes stale.
+                If I had to pick one testbed for the argument in this post, it would be MAPF.
+            </p>
+            <p>
+                Much MARL research aims at the third level. It tries to get moment-to-moment joint behavior from agents that cannot speak to each other.
+                This is the hardest case. I think that it is also the least frequent case in practice.
+            </p>
+
+            <!-- ======================== SECTION 5 ======================== -->
+            <h2>Why did we remove the center?</h2>
+            <p>
+                Think about how a company operates. The management sets the direction for the quarter.
+                Then the teams do their work with much freedom, and no manager controls each keystroke.
+                When the market changes, the direction changes, and the teams hear about it.
+                Nobody calls this "centralized control". It is normal work.
+            </p>
+            <p>
+                CTDE has no such channel. After training, the role of each agent is in its weights, and the role is fixed.
+                Suppose that the goal shifts, or that one aisle becomes a bottleneck.
+                Each agent continues to make decisions that look correct from its local view.
+                Through a long job, these decisions add up to a team that works against itself.
+            </p>
+            <p>
+                More training does not repair this, because the fault is in the structure.
+                There is no path for new team-level information to arrive.
+                In our paper we call this the <b>recoverability gap</b>.
+            </p>
+            <p>
+                Here is a small example from the paper. \(N\) robots must each choose one of \(N\) lanes, and each lane has space for one robot.
+                If all robots use the same rule and cannot speak, each robot chooses a lane at random.
+                In a large team, a robot then collides about 63% of the time.
+                Now add a coordinator that does one thing: it gives each robot a lane number. The collisions go to zero.
+                The coordinator did not drive a robot. It sent one small message.
+            </p>
+
+            <h3>A small cost now, or a large cost later</h3>
+            <p>
+                A coordinator has a cost. It adds overhead and delay, and it is one more part that can fail.
+                This is the reason that I do not ask for full central control.
+            </p>
+            <p>
+                But "no center" also has a cost. We pay it later, and we pay more.
+                Thomas Sowell's line is that there are no solutions, only trade-offs.
+                We do not choose the best option here. We choose the less bad one.
+            </p>
+            <p>
+                Jordan Peterson likes to read a children's book by Jack Kent,
+                <a href="https://www.dailywire.com/episode/there-s-no-such-thing-as-a-dragon">There's No Such Thing as a Dragon</a>.
+                A boy finds a dragon in his room. It is the size of a kitten.
+                His mother tells him that dragons do not exist, so the family ignores it.
+                Each time they ignore it, it grows, until it carries the house away on its back.
+                When someone at last admits that the dragon is there, it becomes small again.
+            </p>
+            <p>
+                A stale role is a small dragon. One coordinator message removes it when it is the size of a kitten.
+                Without that message, the team finds out when the house moves.
+            </p>
+
+            <!-- ======================== SECTION 6 ======================== -->
+            <h2>A failed robot is a coordination problem</h2>
+            <p>
+                One reason to use a team is resilience. If one robot fails, the others continue.
+                But this is true only if the team can organize itself again.
+            </p>
+            <p>
+                Think about the minutes after the failure. The work of the failed robot must go to a different robot.
+                Possibly a new robot enters the floor, and it has no history with this team.
+                Who tells the new robot what the failed robot did? Who tells the old robots that the plan changed?
+                With fixed roles from training, nobody does. Each robot can only make a guess from what it sees near itself.
+            </p>
+            <p>
+                With a coordinator, a replacement is an ordinary event. The coordinator sees that robot 7 is gone.
+                It gives the role of robot 7 to the new robot, or it divides that work between the neighbors.
+                The agents do not have to learn a protocol with each possible new teammate.
+                They only have to obey a signal, and they learned that in training.
+            </p>
+            <p>
+                Our paper does not analyze this case. I add it here because I think that it is one of the strongest practical arguments.
+                A team that cannot replace a member has redundancy only on paper.
+            </p>
+            <p>
+                The opposite case is also important: what if the coordinator fails?
+                In CTME the agents keep their local policies. They hold the last signal that they received, and they continue to work.
+                In our toy simulation, the team lost some performance when we removed the coordinator, but the agents stayed in operation.
+            </p>
+
+            <!-- ======================== SECTION 7 ======================== -->
+            <h2># CTME: centralized training with mixed execution</h2>
+            <p>So let us write the center into the problem definition. In CTME:</p>
+            <ul>
+                <li>Training is centralized, the same as in CTDE.</li>
+                <li>At test time, a coordinator observes the state of the full team.</li>
+                <li>From time to time, the coordinator sends each agent a high-level signal. A signal can be a sub-goal, a role, a skill, or a learned code.</li>
+                <li>Each agent chooses its own actions from its local observation and the last signal.</li>
+                <li>The coordinator does not act in the environment.</li>
+            </ul>
+            <div class="row">
+              <div class="col-md-12 no-padding-lr top15 bottom20">
+                <svg class="fig-svg cf" id="cf2" viewBox="0 0 760 440" role="img" aria-label="CTME at test time: agents act at every step, the coordinator reads the team state and sends a new signal every k steps">
+                  <defs>
+                    <marker id="cf2-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="ah"/></marker>
+                    <marker id="cf2-ahb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="ah ah-b"/></marker>
+                  </defs>
+
+                  <!-- Environment card -->
+                  <rect class="card" x="16" y="16" width="364" height="132" rx="10"/>
+                  <rect class="bar-g" x="26" y="16" width="344" height="3" rx="1.5"/>
+                  <text class="t-title" x="32" y="44">Environment</text>
+                  <text class="t-body" x="32" y="64">the warehouse floor</text>
+                  <text class="t-body" x="32" y="82">team state <tspan class="mi">s</tspan></text>
+                  <image href="assets/ctme-env.png" x="228" y="30" width="138" height="102"/>
+
+                  <!-- obs / act -->
+                  <line class="wire" x1="120" y1="152" x2="120" y2="208" marker-end="url(#cf2-ah)"/>
+                  <text class="t-body" x="112" y="184" text-anchor="end">obs</text>
+                  <line class="wire" x1="150" y1="208" x2="150" y2="152" marker-end="url(#cf2-ah)"/>
+                  <text class="t-body" x="158" y="184">act</text>
+                  <circle class="dot-o" r="3.5" opacity="0">
+                    <animateMotion id="cf2-obsm" dur="0.28s" begin="indefinite" fill="freeze" path="M120 152 L120 206"/>
+                    <animate attributeName="opacity" values="1;1;0" dur="0.28s" begin="cf2-obsm.begin" fill="freeze"/>
+                  </circle>
+                  <circle class="dot-o" r="3.5" opacity="0">
+                    <animateMotion id="cf2-actm" dur="0.28s" begin="cf2-obsm.end" fill="freeze" path="M150 208 L150 154"/>
+                    <animate attributeName="opacity" values="1;1;0" dur="0.28s" begin="cf2-actm.begin" fill="freeze"/>
+                  </circle>
+
+                  <!-- Agents card -->
+                  <rect class="card" x="16" y="214" width="364" height="140" rx="10"/>
+                  <rect class="bar-o" x="26" y="214" width="344" height="3" rx="1.5"/>
+                  <text class="t-title" x="32" y="242">Decentralized agents</text>
+                  <text class="t-tag t-o" x="364" y="242" text-anchor="end">every step</text>
+                  <g class="agents">
+                    <rect class="chip" x="32" y="254" width="64" height="68" rx="6"/>
+                    <image href="assets/ctme-robot.png" x="46" y="258" width="36" height="36"/>
+                    <text class="math" x="64" y="314" text-anchor="middle">π<tspan class="sub" dy="3">1</tspan></text>
+                    <rect class="chip" x="108" y="254" width="64" height="68" rx="6"/>
+                    <image href="assets/ctme-robot.png" x="122" y="258" width="36" height="36"/>
+                    <text class="math" x="140" y="314" text-anchor="middle">π<tspan class="sub" dy="3">2</tspan></text>
+                    <rect class="chip" x="184" y="254" width="64" height="68" rx="6"/>
+                    <image href="assets/ctme-robot.png" x="198" y="258" width="36" height="36"/>
+                    <text class="math" x="216" y="314" text-anchor="middle">π<tspan class="sub" dy="3">3</tspan></text>
+                    <text class="math" x="267" y="292" text-anchor="middle">⋯</text>
+                    <rect class="chip" x="286" y="254" width="64" height="68" rx="6"/>
+                    <image href="assets/ctme-robot.png" x="300" y="258" width="36" height="36"/>
+                    <text class="math" x="318" y="314" text-anchor="middle">π<tspan class="sub" dy="3">N</tspan></text>
+                  </g>
+                  <text class="t-body" x="32" y="342">local view + last signal <tspan class="mi">z</tspan><tspan class="sub" dy="3">i</tspan></text>
+
+                  <!-- team state flow -->
+                  <line class="wire flow" x1="384" y1="82" x2="454" y2="82" marker-end="url(#cf2-ah)"/>
+                  <text class="t-small" x="419" y="72" text-anchor="middle">team state</text>
+
+                  <!-- Coordinator card -->
+                  <rect class="card" x="460" y="16" width="284" height="338" rx="10"/>
+                  <rect class="bar-b" x="470" y="16" width="264" height="3" rx="1.5"/>
+                  <text class="t-title" x="476" y="44">Coordinator</text>
+                  <text class="t-tag t-b" x="728" y="44" text-anchor="end">every <tspan class="mi">k</tspan> steps</text>
+                  <rect class="b-box" x="476" y="58" width="252" height="40" rx="6"/>
+                  <text class="math" x="602" y="84" text-anchor="middle">π<tspan class="sub" dy="3">C</tspan><tspan dy="-3">(</tspan><tspan class="mi">z</tspan><tspan class="sub" dy="3">1</tspan><tspan dy="-3">, …, </tspan><tspan class="mi">z</tspan><tspan class="sub" dy="3">N</tspan><tspan dy="-3"> | </tspan><tspan class="mi">s</tspan>)</text>
+                  <text class="t-body" x="476" y="120">sees the team state, does not act</text>
+                  <text class="t-body" x="476" y="148">current signal (a role per agent)</text>
+                  <g class="zchips">
+                    <rect class="zchip" x="476" y="158" width="54" height="36" rx="6"/>
+                    <text class="t-role" id="cf2-z0" x="503" y="181" text-anchor="middle">A</text>
+                    <text class="math small" x="503" y="212" text-anchor="middle">z<tspan class="sub" dy="3">1</tspan></text>
+                    <rect class="zchip" x="540" y="158" width="54" height="36" rx="6"/>
+                    <text class="t-role" id="cf2-z1" x="567" y="181" text-anchor="middle">B</text>
+                    <text class="math small" x="567" y="212" text-anchor="middle">z<tspan class="sub" dy="3">2</tspan></text>
+                    <rect class="zchip" x="604" y="158" width="54" height="36" rx="6"/>
+                    <text class="t-role" id="cf2-z2" x="631" y="181" text-anchor="middle">C</text>
+                    <text class="math small" x="631" y="212" text-anchor="middle">z<tspan class="sub" dy="3">3</tspan></text>
+                    <text class="math" x="682" y="182" text-anchor="middle">⋯</text>
+                  </g>
+                  <text class="t-body" x="476" y="258">next signal</text>
+                  <text class="t-body" id="cf2-tk" x="728" y="258" text-anchor="end">in 4 steps</text>
+                  <rect class="track" x="476" y="268" width="252" height="6" rx="3"/>
+                  <rect class="prog" id="cf2-prog" x="476" y="268" width="252" height="6" rx="3"/>
+                  <text class="t-body" x="476" y="330">k = 4 in this demo</text>
+
+                  <!-- coordinator signal -->
+                  <line class="wire wire-b" x1="458" y1="300" x2="384" y2="300" marker-end="url(#cf2-ahb)"/>
+                  <text class="t-tag t-b" x="421" y="290" text-anchor="middle">signal <tspan class="mi">z</tspan></text>
+                  <circle class="dot-b" r="4" opacity="0">
+                    <animateMotion id="cf2-sigm" dur="0.5s" begin="indefinite" fill="freeze" path="M458 300 L386 300"/>
+                    <animate attributeName="opacity" values="1;1;0" dur="0.5s" begin="cf2-sigm.begin" fill="freeze"/>
+                  </circle>
+
+                  <!-- timeline -->
+                  <text class="t-tag t-o" x="16" y="389">agents act</text>
+                  <text class="t-tag t-b" x="16" y="415">signal</text>
+                  <rect class="ph" id="cf2-ph" x="138" y="372" width="33" height="52" rx="4"/>
+                  <g class="tl" id="cf2-tl"></g>
+                </svg>
+                <span class="fig-caption">
+                    Figure 2. CTME at test time. Each agent acts on its local view at every step (orange). The coordinator reads the team state and sends a new signal only every \(k\) steps (blue).
+                </span>
+              </div>
+            </div>
+            <p>
+                The most important parameter is how frequently the coordinator speaks.
+                In the simplest model, it speaks one time in each \(k\) steps.
+                A small \(k\) gives fast correction at a high cost. A large \(k\) gives the agents more autonomy.
+                The coordinator can also speak only when an event occurs, or when an agent asks for help.
+            </p>
+            <p>
+                If you remove the signal, you get CTDE exactly. If the signal is a primitive action at each step, you get CTCE.
+                And so, CTME is a family of problems, and full decentralization is one end of it. This is the meaning of the title.
+            </p>
+            <div class="row">
+              <div class="col-md-12 no-padding-lr top15 bottom20">
+                <svg class="fig-svg cf" id="cf3" viewBox="0 0 760 262" role="img" aria-label="CTCE, CTME and CTDE differ in how often the center speaks: every step, every k steps, or never">
+                  <defs>
+                    <marker id="cf3-ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" class="ah"/></marker>
+                  </defs>
+                  <text class="t-small" x="16" y="20">the center speaks at each step</text>
+                  <text class="t-small" x="744" y="20" text-anchor="end">the center never speaks</text>
+                  <line class="wire" x1="18" y1="32" x2="742" y2="32" marker-start="url(#cf3-ah)" marker-end="url(#cf3-ah)"/>
+
+                  <!-- CTCE -->
+                  <rect class="card" x="16" y="46" width="232" height="204" rx="10"/>
+                  <rect class="bar-b" x="26" y="46" width="212" height="3" rx="1.5"/>
+                  <text class="t-title" x="32" y="76">CTCE</text>
+                  <text class="t-tag t-b" x="232" y="76" text-anchor="end">every step</text>
+                  <text class="t-body" x="32" y="98">the center sends each agent</text>
+                  <text class="t-body" x="32" y="114">an action, at every step</text>
+                  <text class="t-body" x="32" y="236">agents only execute</text>
+
+                  <!-- CTME -->
+                  <rect class="card" x="264" y="46" width="232" height="204" rx="10"/>
+                  <rect class="bar-b" x="274" y="46" width="106" height="3" rx="1.5"/>
+                  <rect class="bar-o" x="380" y="46" width="106" height="3" rx="1.5"/>
+                  <text class="t-title" x="280" y="76">CTME</text>
+                  <text class="t-tag t-b" x="480" y="76" text-anchor="end">every <tspan class="mi">k</tspan> steps</text>
+                  <text class="t-body" x="280" y="98">the center sends a role or</text>
+                  <text class="t-body" x="280" y="114">a sub-goal, every k steps</text>
+                  <text class="t-body" x="280" y="236">agents choose, guided by z</text>
+
+                  <!-- CTDE -->
+                  <rect class="card" x="512" y="46" width="232" height="204" rx="10"/>
+                  <rect class="bar-o" x="522" y="46" width="212" height="3" rx="1.5"/>
+                  <text class="t-title" x="528" y="76">CTDE</text>
+                  <text class="t-tag t-muted" x="728" y="76" text-anchor="end">never</text>
+                  <text class="t-body" x="528" y="98">no signal at test time</text>
+                  <text class="t-body" x="528" y="114">after training</text>
+                  <text class="t-body" x="528" y="236">agents choose alone</text>
+
+                  <g id="cf3-tl"></g>
+                </svg>
+                <span class="fig-caption">
+                    Figure 3. The frequency of the coordinator signal is a dial. CTCE speaks at every step, CTDE never speaks, and CTME is the range between the two ends.
+                </span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="post-table">
+                <thead>
+                  <tr><th></th><th>CTDE</th><th>CTME</th><th>CTCE</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Global information at test time</td><td>None</td><td>The coordinator sees the team state</td><td>The controller sees all</td></tr>
+                  <tr><td>Who chooses the actions</td><td>Each agent</td><td>Each agent</td><td>The central controller</td></tr>
+                  <tr><td>What the center sends</td><td>Nothing</td><td>A high-level signal, from time to time</td><td>An action for each agent, at each step</td></tr>
+                  <tr><td>After the goal changes</td><td>No channel to align the team again</td><td>A new signal selects skills that the agents have</td><td>The team aligns, but the method does not scale</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+                In the lane example from before, we changed the correct lane order every 25 steps.
+                The CTME team recovered in approximately \(k\) steps, which is the time until the subsequent message.
+                The agents did not learn new behavior at test time. The coordinator selected a different behavior that they had.
+            </p>
+            <p>CTME is a problem setting and not an algorithm. It has two design problems.</p>
+
+            <h3>### Problem 1: agents that can follow</h3>
+            <p>
+                Each agent needs a set of clearly different behaviors, and the signal must select between them:
+                "go to shelf A", "give way at the crossing", "take the heavy items".
+                The target of this stage is a repertoire. It is not one specific task.
+            </p>
+            <p>
+                Most of this is a single-agent problem, and we have tools for it.
+                <a href="https://arxiv.org/abs/1802.06070">Skill discovery</a>, <a href="https://arxiv.org/abs/1707.01495">goal-conditioned RL</a>, and <a href="https://arxiv.org/abs/1606.05312">successor features</a> all apply. Offline data applies too.
+                A good test is this: if I change the signal, does the behavior change in a way that a different agent can predict?
+            </p>
+            <div class="row">
+              <div class="col-md-12 no-padding-lr top15 bottom20">
+                <svg class="fig-svg cf" id="cf4" viewBox="0 0 760 316" role="img" aria-label="Problem 1: the same sequence of signals z gives three different behaviors for agents with distinct skills, and the same behavior for agents whose skills collapsed">
+                  <text class="t-tag t-b" x="306" y="27" text-anchor="end">signal z</text>
+                  <rect class="zchip" id="cf4-c0" x="318" y="8" width="38" height="26" rx="6"/><text class="t-role" x="337" y="27" text-anchor="middle">A</text>
+                  <rect class="zchip" id="cf4-c1" x="362" y="8" width="38" height="26" rx="6"/><text class="t-role" x="381" y="27" text-anchor="middle">B</text>
+                  <rect class="zchip" id="cf4-c2" x="406" y="8" width="38" height="26" rx="6"/><text class="t-role" x="425" y="27" text-anchor="middle">C</text>
+                  <text class="t-small" x="456" y="25">changes every k steps</text>
+                  <rect class="card" x="16" y="46" width="356" height="262" rx="10"/><rect class="bar-o" x="26" y="46" width="336" height="3" rx="1.5"/>
+                  <text class="t-title" x="32" y="76">Distinct skills</text>
+                  <text class="t-tag t-o" x="356" y="76" text-anchor="end">z changes behavior</text>
+                  <rect class="floor" x="32" y="92" width="324" height="170" rx="6"/><rect class="shelf" x="54" y="102" width="52" height="22" rx="4"/><text class="t-tag t-muted" x="80" y="117" text-anchor="middle">shelf A</text><rect class="shelf" x="168" y="102" width="52" height="22" rx="4"/><text class="t-tag t-muted" x="194" y="117" text-anchor="middle">shelf B</text><rect class="shelf" x="282" y="102" width="52" height="22" rx="4"/><text class="t-tag t-muted" x="308" y="117" text-anchor="middle">shelf C</text><rect class="shelf" x="168" y="238" width="52" height="18" rx="4"/><text class="t-small" x="194" y="251" text-anchor="middle">start</text><path class="route" id="cf4-L-A" d="M194 236 L194 180 L80 180 L80 128"/><path class="route" id="cf4-L-B" d="M194 236 L194 128"/><path class="route" id="cf4-L-C" d="M194 236 L194 180 L308 180 L308 128"/><g id="cf4-rL"><image href="assets/ctme-robot.png" x="-13" y="-13" width="26" height="26"/><animateMotion id="cf4-mL" dur="1.9s" begin="indefinite" fill="freeze" path="M194 236 L194 128"/></g>
+                  <text class="t-body" x="32" y="290">a new z gives a new, predictable path</text>
+                  <rect class="card" x="388" y="46" width="356" height="262" rx="10"/><rect class="bar-g" x="398" y="46" width="336" height="3" rx="1.5"/>
+                  <text class="t-title" x="404" y="76">Collapsed skills</text>
+                  <text class="t-tag t-muted" x="728" y="76" text-anchor="end">z is ignored</text>
+                  <rect class="floor" x="404" y="92" width="324" height="170" rx="6"/><rect class="shelf" x="426" y="102" width="52" height="22" rx="4"/><text class="t-tag t-muted" x="452" y="117" text-anchor="middle">shelf A</text><rect class="shelf" x="540" y="102" width="52" height="22" rx="4"/><text class="t-tag t-muted" x="566" y="117" text-anchor="middle">shelf B</text><rect class="shelf" x="654" y="102" width="52" height="22" rx="4"/><text class="t-tag t-muted" x="680" y="117" text-anchor="middle">shelf C</text><rect class="shelf" x="540" y="238" width="52" height="18" rx="4"/><text class="t-small" x="566" y="251" text-anchor="middle">start</text><path class="route" id="cf4-R-A" d="M566 236 L566 180 L452 180 L452 128"/><path class="route" id="cf4-R-B" d="M566 236 L566 128"/><path class="route" id="cf4-R-C" d="M566 236 L566 180 L680 180 L680 128"/><g id="cf4-rR"><image href="assets/ctme-robot.png" x="-13" y="-13" width="26" height="26"/><animateMotion id="cf4-mR" dur="1.9s" begin="indefinite" fill="freeze" path="M566 236 L566 128"/></g>
+                  <text class="t-body" x="404" y="290">every z gives the same path</text>
+                </svg>
+                <span class="fig-caption">
+                    Figure 4. Problem 1. The coordinator can only select behaviors that the agents already have. With distinct skills, each signal moves the agent to a different shelf. With collapsed skills, the signal is a lever that is not connected to anything.
+                </span>
+              </div>
+            </div>
+
+            <h3>### Problem 2: a coordinator that knows what to say, and when</h3>
+            <p>
+                Now freeze the agents and train the coordinator on the team reward.
+                From the view of the coordinator, the agents are a fixed part of the environment.
+                Fundamentally, its problem is stationary, which is much easier than the usual MARL problem where all agents learn at the same time.
+            </p>
+            <p>
+                The difficult questions are here. What does the coordinator do when its view of the team is late or incomplete?
+                When is a message worth its cost? Can the coordinator plan a sequence of signals and not only the subsequent one?
+                Our paper calls coordinator design one of the most open empirical questions.
+            </p>
+            <div class="row">
+              <div class="col-md-12 no-padding-lr top15 bottom20">
+                <svg class="fig-svg cf" id="cf5" viewBox="0 0 760 300" role="img" aria-label="Problem 2: after the goal changes, a coordinator that speaks rarely leaves the team stale for long, one that speaks often sends many messages, and one that speaks on the event does both well">
+                  <rect class="card" x="16" y="16" width="728" height="268" rx="10"/>
+                  <rect class="bar-b" x="26" y="16" width="708" height="3" rx="1.5"/>
+                  <text class="t-title" x="32" y="44">When should the coordinator speak?</text>
+                  <text class="t-tag t-muted" x="728" y="44" text-anchor="end">same team, same event</text>
+                  <line class="evt" x1="406" y1="70" x2="406" y2="232"/>
+                  <text class="t-tag t-ink" x="406" y="64" text-anchor="middle">goal changes</text>
+                  <text class="t-small" x="728" y="64" text-anchor="end">messages · stale steps</text>
+                  <rect class="ph" id="cf5-ph" x="208" y="72" width="22" height="160" rx="3"/>
+                  <g id="cf5-rows"></g>
+                  <rect class="cell-o" x="32" y="250" width="14" height="10" rx="2"/><text class="t-small" x="52" y="259">aligned</text>
+                  <rect class="cell-stale" x="120" y="250" width="14" height="10" rx="2"/><text class="t-small" x="140" y="259">stale (old roles)</text>
+                  <path class="sig" d="M262 250 L270 250 L266 258 Z"/><text class="t-small" x="278" y="259">message</text>
+                  <text class="t-small" x="728" y="259" text-anchor="end">each message costs bandwidth and delay</text>
+                </svg>
+                <span class="fig-caption">
+                    Figure 5. Problem 2. The goal changes at the same step for three coordinators. Speaking rarely keeps the team on stale roles for a long time. Speaking at every other step fixes it fast but sends many messages. The target is a coordinator that speaks when the event makes old information expensive.
+                </span>
+              </div>
+            </div>
+            <p>
+                You can also train the agents and the coordinator together, end to end.
+                I like the two-stage version better because each stage has a clean objective.
+            </p>
+
+            <!-- ======================== SECTION 8 ======================== -->
+            <h2>What I do not claim</h2>
+            <p>Please do not read this post as "CTDE is dead". Here are the limits of the argument.</p>
+            <ul>
+                <li>CTDE stays correct when the agents interact weakly, or when the link is not reliable. It is the large-\(k\) end of CTME.</li>
+                <li>If there is no central monitor, as in traffic, CTME does not apply.</li>
+                <li>A task that needs true collaboration at each step can need more than a slow signal.</li>
+                <li>The coordinator is a new point of failure and a new point of attack. We assume that the agents can trust it.</li>
+                <li>
+                    If the coordinator is destroyed, the last signal is not always a safe thing to keep.
+                    A stale role can send a robot into an aisle that is now blocked, or toward an order that no longer exists.
+                    So each agent also needs a fallback mode: notice that the signal has stopped, and change to behavior that keeps the loss small,
+                    for example finish only the current task, give way, or stop at a safe place.
+                    CTME does not give this for free. We must train it, in the same way that we train the agents with signals that are absent or incorrect.
+                </li>
+                <li>Our evidence is from toy games. We do not have results on a large benchmark yet.</li>
+            </ul>
+
+            <!-- ======================== SECTION 9 ======================== -->
+            <h2>What research do we need?</h2>
+            <p>Here is my list. Some items are from the paper, and some are more speculative.</p>
+            <ul>
+                <li>
+                    <b>Benchmarks where the goal changes.</b>
+                    <a href="https://arxiv.org/abs/2407.14931">Lifelong</a> <a href="https://arxiv.org/abs/1906.08291">pathfinding</a> and <a href="https://arxiv.org/abs/2006.07869">warehouse</a> benchmarks are the closest starting point:
+                    many agents, long episodes, and new goals that keep arriving.
+                    We must add <a href="https://arxiv.org/abs/2012.05893">robots that fail</a>, aisles that close, and a channel for a coordinator.
+                    We also need new metrics: the recovery time after a change, the cost of a stale role,
+                    the coordination cost against the team reward, and the performance when the coordinator drops out.
+                    With the <a href="https://arxiv.org/abs/2212.07489">benchmarks</a> that we have, the recoverability gap is not visible.
+                </li>
+                <li>
+                    <b>A coordinator that learns when to speak.</b>
+                    A fixed period \(k\) is only the first model.
+                    A better coordinator <a href="https://arxiv.org/abs/1812.09755">speaks when</a> the expected loss from old information is larger than the cost of a message.
+                    The agents can also learn when to ask.
+                </li>
+                <li>
+                    <b>A language for signals.</b>
+                    A signal must be <a href="https://arxiv.org/abs/1605.06676">compact</a>, and it can carry a tag for its age or its confidence.
+                    We must also train the agents with signals that are absent or incorrect, so that a bad link does not break them.
+                </li>
+                <li>
+                    <b>One fleet, many coordinators.</b> This is the item that I am most excited about.
+                    Problem 1 does not depend on the team task.
+                    So we can train signal-conditioned agents one time, from a large quantity of offline data, and use them again and again.
+                    A new task then needs only a new coordinator. This is the multi-robot version of a <a href="https://arxiv.org/abs/2209.14935">behavior foundation model</a>.
+                </li>
+                <li>
+                    <b>A coordinator that is not a neural network.</b>
+                    It can be an operations research solver that runs every few minutes, with learned agents for the fast local control.
+                    It can be a <a href="https://arxiv.org/abs/2204.01691">language model</a> that reads the telemetry and writes sub-goals.
+                    It can be a <a href="https://arxiv.org/abs/1802.01744">human operator</a>, and then the signal space is the interface between one person and the fleet.
+                </li>
+            </ul>
+            <p>
+                LLM agent teams are a good place to test all of this. Orchestrator and worker systems already use mixed execution.
+                The orchestrator gives roles and subtasks on a slow clock, and each worker acts on its own context.
+                Misalignment between agents is one of their main failure types.
+                How frequently must the orchestrator do a check, and what must it say? MARL can study these questions with numbers.
+            </p>
+            <p>
+                Robot fleets are a second place, and industry is already there.
+                In the <a href="https://github.com/VDA5050/VDA5050">VDA 5050</a> standard, a central fleet control gives orders and routes to robots from different vendors,
+                and each robot does its own local motion and safety.
+                Large warehouse fleets operate in the same way, and one of them has more than one million robots.
+                Learning research can aim at an interface that is in use today.
+            </p>
+            <p>
+                Put these together and you get a picture that I like. An operator buys robots from three vendors.
+                Each robot comes with pretrained skills and understands the same signals.
+                The operator trains a coordinator for the building in a week.
+                At 2 a.m. a robot fails and a spare robot enters the floor.
+                The coordinator sends it one message, and it starts the work of the failed robot. Nobody trains a policy again.
+            </p>
+
+            <!-- ======================== SECTION 10 ======================== -->
+            <h2>Back to the pin factory</h2>
+            <p>
+                Each of Smith's workers was good at one small operation. Someone with a view of the shop kept the roles correct.
+                The factory needed both.
+            </p>
+            <p>
+                Cooperative MARL has spent about ten years on the first part: agents that act well alone, with no help at test time.
+                I think that the subsequent practical results will come from the second part.
+            </p>
+            <p>
+                If you think that I am wrong, I want to hear it.
+                Show me a long task with goals that change, in which a fully decentralized team stays as good as a team with a coordinator.
+                That result would change my mind.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <hr>
+            <p class="text-justify">
+                This blog posting is from
+                <a href="https://arxiv.org/abs/2610.17409">Beyond Training Time, Test-Time Coordination is Essential for Cooperative MARL</a>.
+            </p>
+        </div>
+    </div>
+
+    <!-- CTME figure animation: agents act every step, the coordinator speaks every K steps -->
+    <script>
+    (function () {
+      var NS = 'http://www.w3.org/2000/svg', K = 4, STEP_MS = 700;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function el(tag, attrs, parent) {
+        var n = document.createElementNS(NS, tag);
+        for (var a in attrs) n.setAttribute(a, attrs[a]);
+        parent.appendChild(n); return n;
+      }
+      function text(s, attrs, parent) { var t = el('text', attrs, parent); t.textContent = s; return t; }
+
+      // ---- Figure 2: 16-step timeline ----
+      var f2 = document.getElementById('cf2'), cols2 = [];
+      if (f2) {
+        var tl = document.getElementById('cf2-tl');
+        for (var i = 0; i < 16; i++) {
+          var x = 140 + i * 37;
+          var a = el('rect', { x: x, y: 379, width: 29, height: 12, rx: 2, 'class': 'cell cell-o' }, tl);
+          var s = el('rect', { x: x, y: 405, width: 29, height: 12, rx: 2, 'class': 'cell ' + (i % K === 0 ? 'cell-b' : 'cell-x') }, tl);
+          cols2.push([a, s]);
+        }
+      }
+
+      // ---- Figure 3: three 8-step timelines ----
+      var f3 = document.getElementById('cf3'), cols3 = [], ph3 = [];
+      if (f3) {
+        var g = document.getElementById('cf3-tl');
+        [16, 264, 512].forEach(function (b, c) {
+          text('center', { x: b + 16, y: 158, 'class': 't-tag t-b' }, g);
+          text('agents', { x: b + 16, y: 196, 'class': 't-tag t-o' }, g);
+          ph3.push(el('rect', { x: b + 74, y: 140, width: 18, height: 64, rx: 3, 'class': 'ph' }, g));
+          var cols = [];
+          for (var i = 0; i < 8; i++) {
+            var x = b + 76 + i * 18;
+            var on = c === 0 || (c === 1 && i % K === 0);
+            var ce = el('rect', { x: x, y: 147, width: 14, height: 14, rx: 2, 'class': 'cell ' + (on ? 'cell-b' : 'cell-x') }, g);
+            var ag = el('rect', { x: x, y: 185, width: 14, height: 14, rx: 2, 'class': 'cell ' + (c === 0 ? 'cell-oo' : 'cell-o') }, g);
+            cols.push([ce, ag]);
+          }
+          cols3.push(cols);
+        });
+      }
+
+      // ---- Figure 5: when to speak (24-step loop, 20 visible steps) ----
+      var f5 = document.getElementById('cf5'), rows5 = [];
+      if (f5) {
+        var g5 = document.getElementById('cf5-rows'), EVT = 9;
+        var R = [
+          { name: 'fixed, k = 8', sub: 'few messages, long stale', sig: [0, 8, 16], cls: 't-muted' },
+          { name: 'fixed, k = 2', sub: 'fast, but many messages', sig: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18], cls: 't-muted' },
+          { name: 'on the event', sub: 'the target: learn this', sig: [0, 10], cls: 't-b' }
+        ];
+        R.forEach(function (r, ri) {
+          var y = 96 + ri * 50, cells = [], next;
+          text(r.name, { x: 32, y: y + 2, 'class': 't-tag ' + r.cls }, g5);
+          text(r.sub, { x: 32, y: y + 16, 'class': 't-small' }, g5);
+          for (var j = 0; j < 20; j++) {
+            next = r.sig.filter(function (v) { return v > EVT; })[0];
+            var stale = j >= EVT && j < next;
+            var x = 210 + j * 22;
+            var c = el('rect', { x: x, y: y - 2, width: 18, height: 16, rx: 2, 'class': 'cell ' + (stale ? 'cell-stale' : 'cell-o') }, g5);
+            var m = null;
+            if (r.sig.indexOf(j) >= 0) m = el('path', { d: 'M' + (x + 5) + ' ' + (y - 12) + ' L' + (x + 13) + ' ' + (y - 12) + ' L' + (x + 9) + ' ' + (y - 5) + ' Z', 'class': 'cell sig' }, g5);
+            cells.push({ c: c, m: m, stale: stale, sig: !!m });
+          }
+          rows5.push({ cells: cells, out: text('0 · 0', { x: 728, y: y + 10, 'class': 't-tag t-ink', 'text-anchor': 'end' }, g5) });
+        });
+      }
+      var f4 = document.getElementById('cf4');
+      if (!f2 && !f3 && !f4 && !f5) return;
+
+      var roles = ['A', 'B', 'C'], sig = 0, t = 0;
+      function mark(cols, i) { cols.forEach(function (col, j) { col.forEach(function (r) { r.classList.toggle('now', j === i); }); }); }
+      function pulse(id) { var m = document.getElementById(id); if (m && m.beginElement) m.beginElement(); }
+      function flash(sel, root) {
+        var ns = root.querySelectorAll(sel);
+        ns.forEach(function (n) { n.classList.add('on'); });
+        setTimeout(function () { ns.forEach(function (n) { n.classList.remove('on'); }); }, 320);
+      }
+
+      function tick() {
+        var k = t % K;
+        if (f2) {
+          var i2 = t % 16;
+          mark(cols2, i2);
+          document.getElementById('cf2-ph').setAttribute('x', 138 + i2 * 37);
+          pulse('cf2-obsm');
+          setTimeout(function () { flash('.agents .chip', f2); }, 300);
+          if (k === 0) {
+            pulse('cf2-sigm');
+            sig++;
+            setTimeout(function () {
+              for (var a = 0; a < 3; a++) document.getElementById('cf2-z' + a).textContent = roles[(a + sig) % 3];
+              flash('.zchip', f2);
+            }, 120);
+          }
+          document.getElementById('cf2-prog').style.transform = 'scaleX(' + ((k + 1) / K) + ')';
+          document.getElementById('cf2-tk').textContent = (K - k === 1) ? 'in 1 step' : 'in ' + (K - k) + ' steps';
+        }
+        if (f3) {
+          var i3 = t % 8;
+          cols3.forEach(function (cols, c) { mark(cols, i3); ph3[c].setAttribute('x', [16, 264, 512][c] + 74 + i3 * 18); });
+        }
+        if (f4 && k === 0) {
+          var zi = Math.floor(t / K) % 3, keys = ['A', 'B', 'C'];
+          for (var c = 0; c < 3; c++) document.getElementById('cf4-c' + c).classList.toggle('sel', c === zi);
+          keys.forEach(function (key, c) {
+            document.getElementById('cf4-L-' + key).classList.toggle('on', c === zi);
+            document.getElementById('cf4-R-' + key).classList.toggle('on-g', key === 'B');
+          });
+          var mL = document.getElementById('cf4-mL'), mR = document.getElementById('cf4-mR');
+          mL.setAttribute('path', document.getElementById('cf4-L-' + keys[zi]).getAttribute('d'));
+          mR.setAttribute('path', document.getElementById('cf4-R-B').getAttribute('d'));
+          if (mL.beginElement) { mL.beginElement(); mR.beginElement(); }
+        }
+        if (f5) {
+          var i5 = t % 24, vis = Math.min(i5, 19);
+          document.getElementById('cf5-ph').setAttribute('x', 208 + vis * 22);
+          rows5.forEach(function (r) {
+            var msgs = 0, stale = 0;
+            r.cells.forEach(function (cell, j) {
+              var seen = j <= i5;
+              cell.c.classList.toggle('done', seen);
+              if (cell.m) cell.m.classList.toggle('done', seen);
+              if (seen && cell.sig) msgs++;
+              if (seen && cell.stale) stale++;
+            });
+            r.out.textContent = msgs + ' · ' + stale;
+          });
+        }
+        t++;
+      }
+
+      if (f4) {
+        [['L', 194], ['R', 566]].forEach(function (r) {
+          var m = document.getElementById('cf4-m' + r[0]);
+          m.setAttribute('path', 'M' + r[1] + ' 236 L' + r[1] + ' 236');
+          if (m.beginElement && !reduce) m.beginElement();
+          if (reduce) document.getElementById('cf4-r' + r[0]).setAttribute('transform', 'translate(' + r[1] + ' 236)');
+        });
+      }
+      if (reduce) { if (f5) { t = 19; tick(); } return; }
+      tick();
+      setInterval(function () { if (!document.hidden) tick(); }, STEP_MS);
+    })();
+    </script>
+
+    <!-- Theme toggle -->
+    <script>
+        (function() {
+          try { const saved = localStorage.getItem('theme'); if (saved === 'dark') document.body.setAttribute('data-theme', 'dark'); } catch (e) {}
+          const btn = document.getElementById('themeToggle');
+          if (btn) {
+            const updateIcon = () => btn.textContent = document.body.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+            updateIcon();
+            btn.addEventListener('click', () => {
+              const dark = document.body.getAttribute('data-theme') === 'dark';
+              if (dark) { document.body.removeAttribute('data-theme'); try { localStorage.setItem('theme','light'); } catch(e){} }
+              else { document.body.setAttribute('data-theme','dark'); try { localStorage.setItem('theme','dark'); } catch(e){} }
+              updateIcon();
+            });
+          }
+        })();
+    </script>
+</div>
+</body></html>
