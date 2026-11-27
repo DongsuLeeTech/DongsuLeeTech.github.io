@@ -559,7 +559,7 @@
                 We do not choose the best option here. We choose the less bad one.
             </p>
             <p>
-                Jordan Peterson likes to read a children's book by Jack Kent,
+                A book by Jack Kent,
                 <a href="https://www.dailywire.com/episode/there-s-no-such-thing-as-a-dragon">There's No Such Thing as a Dragon</a>.
                 A boy finds a dragon in his room. It is the size of a kitten.
                 His mother tells him that dragons do not exist, so the family ignores it.
@@ -862,21 +862,13 @@
 
             <!-- ======================== SECTION 8 ======================== -->
             <h2>What I do not claim</h2>
-            <p>Please do not read this post as "CTDE is dead". Here are the limits of the argument.</p>
-            <ul>
-                <li>CTDE stays correct when the agents interact weakly, or when the link is not reliable. It is the large-\(k\) end of CTME.</li>
-                <li>If there is no central monitor, as in traffic, CTME does not apply.</li>
-                <li>A task that needs true collaboration at each step can need more than a slow signal.</li>
-                <li>The coordinator is a new point of failure and a new point of attack. We assume that the agents can trust it.</li>
-                <li>
-                    If the coordinator is destroyed, the last signal is not always a safe thing to keep.
-                    A stale role can send a robot into an aisle that is now blocked, or toward an order that no longer exists.
-                    So each agent also needs a fallback mode: notice that the signal has stopped, and change to behavior that keeps the loss small,
-                    for example finish only the current task, give way, or stop at a safe place.
-                    CTME does not give this for free. We must train it, in the same way that we train the agents with signals that are absent or incorrect.
-                </li>
-                <li>Our evidence is from toy games. We do not have results on a large benchmark yet.</li>
-            </ul>
+            <p>
+                Please do not read this post as "CTDE is dead". CTDE stays correct when the agents interact weakly or the link is not reliable; it is the large-\(k\) end of CTME.
+                If there is no central monitor, as in traffic, CTME does not apply, and a task that needs true collaboration at each step can need more than a slow signal.
+                The coordinator is also a new point of failure and attack.
+                If it is destroyed, a stale role can send a robot into an aisle that is now blocked, so the agents must detect the silence and switch to moves that keep the loss small.
+                We must train this fallback, in the same way that we train the agents with signals that are absent or incorrect.
+            </p>
 
             <!-- ======================== SECTION 9 ======================== -->
             <h2>What research do we need?</h2>
@@ -916,24 +908,10 @@
                 </li>
             </ul>
             <p>
-                LLM agent teams are a good place to test all of this. Orchestrator and worker systems already use mixed execution.
+                Beyond control domain, LLM agent teams are a good place to test all of this. Orchestrator and worker systems already use mixed execution.
                 The orchestrator gives roles and subtasks on a slow clock, and each worker acts on its own context.
                 Misalignment between agents is one of their main failure types.
                 How frequently must the orchestrator do a check, and what must it say? MARL can study these questions with numbers.
-            </p>
-            <p>
-                Robot fleets are a second place, and industry is already there.
-                In the <a href="https://github.com/VDA5050/VDA5050">VDA 5050</a> standard, a central fleet control gives orders and routes to robots from different vendors,
-                and each robot does its own local motion and safety.
-                Large warehouse fleets operate in the same way, and one of them has more than one million robots.
-                Learning research can aim at an interface that is in use today.
-            </p>
-            <p>
-                Put these together and you get a picture that I like. An operator buys robots from three vendors.
-                Each robot comes with pretrained skills and understands the same signals.
-                The operator trains a coordinator for the building in a week.
-                At 2 a.m. a robot fails and a spare robot enters the floor.
-                The coordinator sends it one message, and it starts the work of the failed robot. Nobody trains a policy again.
             </p>
 
             <!-- ======================== SECTION 10 ======================== -->
