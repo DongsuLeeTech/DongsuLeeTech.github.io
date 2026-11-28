@@ -393,15 +393,16 @@
             <!-- ======================== SECTION 1 ======================== -->
             <h2>Is the team your problem or your tool?</h2>
             <p>
-                The words "multi-agent" have two different meanings. People mix them, and I think that this causes much confusion.
+                I prefer to divide the purpose of "multi-agent system" into two different meanings.
             </p>
             <p>
-                In the first meaning, the multi-agent system is the <b>setup</b>. The world gives it to you.
+                First, the multi-agent system is the <b>setup</b>. The world gives it to you.
                 An <a href="https://www.tesla.com/autopilot">autonomous</a> <a href="https://waymo.com/">car</a> drives among other cars, and you control only one of them, or a small group.
                 You cannot train the other drivers, and you cannot send them commands.
                 And so the important question is robustness: can your agent operate safely with partners that it did not see before?
-                This is almost a single-agent problem in a hard environment.
-                The research names for it are <a href="https://arxiv.org/abs/2003.02979">zero-shot coordination</a> and <a href="https://arxiv.org/abs/2202.10450">ad hoc teamwork</a>.
+                This is almost a single-agent problem in a hard environment (e.g.,
+                <a href="https://arxiv.org/abs/2003.02979">zero-shot coordination</a>
+                and <a href="https://arxiv.org/abs/2202.10450">ad hoc teamwork</a>).
             </p>
             <p>
                 In the second meaning, the multi-agent system is the <b>solver</b>. You have a job, and you choose to give it to a team.
@@ -429,7 +430,7 @@
                 A team that you use as a solver does not have to learn.
                 Planners and schedulers from operations research already operate many warehouses,
                 with no reinforcement learning at all.
-                So when is multi-agent <i>learning</i> worth its cost?
+                So when is multi-agent <b>learning</b> worth its cost?
             </p>
             <p>
                 I think that the region is narrow. Learning is worth its cost when these three conditions are true:
@@ -478,20 +479,23 @@
                 In such a benchmark, nobody sees what occurs when the goal changes at a long horizon.
             </p>
             <p>
-                I call this the decentralized dream. It’s purely aspirational.
+                I call this the decentralized dream. It’s almost too good to be true.
                 An operator has full telemetry of the local agent, and CTDE tells the operator to discard it at test time!
-                Definitely, nothing makes this necessary. Someone just started to put it in the problem setup, and inertia works.
+            </p>
+            <p>
+                <b>Nothing makes this necessary. Someone just started to put it in the problem, and inertia works</b>.
             </p>
 
             <!-- ======================== SECTION 4 ======================== -->
             <h2>Do you collaborate with the next department?</h2>
             <p>
-                Here is a question for you. Do you collaborate with the people in the other departments of your organization?
-                I mean real collaboration: at each moment, you adjust your work to what the other person does at that moment.
+                Do you collaborate with the people in the other departments of your organization?
+                I mean real collaboration: at each moment, you adjust your work to what the other does at that moment.
+                Most of us do not, and it can even be better to <a href="https://www.inc.com/jeff-haden/productivity-rules-elon-musk-says-every-effective-leader-should-embrace.html">walk out of the meeting</a>.
+                Elon is right :/
             </p>
             <p>
-                Most of us do not. Two people who carry a sofa up the stairs collaborate. Most other shared work has a weaker form.
-                I find it useful to divide shared work into three levels.
+                Here is a useful table to divide shared work into three levels.
             </p>
             <div class="table-wrap">
               <table class="post-table">
