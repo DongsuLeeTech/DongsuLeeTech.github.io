@@ -436,13 +436,15 @@
                 I think that the region is narrow. Learning is worth its cost when these three conditions are true:
             </p>
             <ul>
-                <li>One operator owns all the agents, gives them one shared goal, and can train them centrally.</li>
+                <li>One operator owns all the agents, gives them one shared goal, trains them centrally, and has telemetry of the team while it works.</li>
                 <li>The job is long, and the conditions change during it: new orders arrive, an aisle becomes blocked, a robot stops.</li>
                 <li>The local behavior is too complex to write by hand.</li>
             </ul>
             <p>
-                Look at the first condition. An operator who can train the team centrally can also monitor it at test time.
-                Thus the environment where MARL is practical has a center, during training and after it.
+                Look at the first condition. Central training alone does not give this telemetry:
+                a team trained in a simulator or from offline data can have no monitor at all.
+                I state it as a condition, because warehouses and server fleets already have it.
+                Such a system has a center, during training and after it.
             </p>
 
             <!-- ======================== SECTION 3 ======================== -->
@@ -521,16 +523,17 @@
                 At these two levels, two things decide how well the team does. The first is how good each agent is at its own job.
                 The second is how well the coordinator plans: it must divide the work into pieces that do not depend on each other,
                 in the way that a good LLM orchestrator gives each worker an independent subtask.
-                The agents do not have to reason about each other.
+                The agents need only light reasoning about each other, such as who gives way at a crossing.
                 Collaboration is different. There, each agent must itself reason about its partner at each step, and no plan from above can do this for it.
             </p>
             <p>
                 The clearest example is <a href="https://arxiv.org/abs/1906.08291">multi-agent path finding</a> (MAPF), and in particular its
                 <a href="https://arxiv.org/abs/2005.07371">lifelong</a> version, where each robot gets a new goal as soon as it reaches the last one.
                 MAPF is coexistence and cooperation and nothing else: do not collide, and go to your own goal.
-                It also has the full CTME picture already. Central planners solve it well for small teams but scale badly,
-                while <a href="https://arxiv.org/abs/1809.03531">learned decentralized policies</a> scale well but have no way to recover when the plan goes stale.
-                If I had to pick one testbed for the argument in this post, it would be MAPF.
+                It is also an honest test. Central planners are strong here, even with hundreds of robots,
+                so learning must show what it adds: local behavior that is too complex to write by hand.
+                On the other side, <a href="https://arxiv.org/abs/1809.03531">learned decentralized policies</a> scale well but have no way to recover when the plan goes stale.
+                If I had to pick one testbed for the argument in this post, it would be lifelong MAPF.
             </p>
             <p>
                 Much MARL research aims at the third level. It tries to get moment-to-moment joint behavior from agents that cannot speak to each other.
@@ -546,15 +549,16 @@
                 Nobody calls this "centralized control". It is normal work.
             </p>
             <p>
-                CTDE has no such channel. After training, the role of each agent is in its weights, and the role is fixed.
-                Suppose that the goal shifts, or that one aisle becomes a bottleneck.
-                Each agent continues to make decisions that look correct from its local view.
-                Through a long job, these decisions add up to a team that works against itself.
+                CTDE has no such channel. An agent can still change its role after training, and <a href="https://arxiv.org/abs/2003.08039">role-based methods</a> learn to do this,
+                but only from what its local history shows.
+                Suppose that the goal shifts, or that an aisle far away becomes a bottleneck, and nothing in the local view changes.
+                Each agent continues to make decisions that look correct from its own local view.
+                Through a long job, these small decisions add up to a team that works against its own goal.
             </p>
             <p>
-                More training does not repair this, because the fault is in the structure.
-                There is no path for new team-level information to arrive.
-                In our paper we call this the <b>recoverability gap</b>.
+                More training does not repair this, because the fault is not in the weights.
+                The information that separates the old situation from the new one never reaches the agent, however long we train it.
+                In our paper, we call this structural limit the <b>recoverability gap</b>.
             </p>
 
             <h3>A small cost now, or a large cost later</h3>
@@ -591,7 +595,7 @@
                 Think about the minutes after the failure. The work of the failed robot must go to a different robot.
                 Possibly a new robot enters the floor, and it has no history with this team.
                 Who tells the new robot what the failed robot did? Who tells the old robots that the plan changed?
-                With fixed roles from training, nobody does. Each robot can only make a guess from what it sees near itself.
+                With local information only, nobody does. Each robot can only make a guess from what it sees near itself.
             </p>
             <p>
                 With a coordinator, a replacement is an ordinary event. The coordinator sees that robot 7 is gone.
@@ -772,7 +776,7 @@
                   <g id="cf3-tl"></g>
                 </svg>
                 <span class="fig-caption">
-                    Figure 3. The frequency of the coordinator signal is a dial. CTCE speaks at every step, CTDE never speaks, and CTME is the range between the two ends.
+                    Figure 3. The frequency of the coordinator signal is a dial. CTCE speaks at every step, CTDE never speaks, and CTME is the range between the two ends. What the signal carries, an action or a role, is a second dial.
                 </span>
               </div>
             </div>
@@ -794,7 +798,12 @@
                 The CTME team recovered in approximately \(k\) steps, which is the time until the subsequent message.
                 The agents did not learn new behavior at test time. The coordinator selected a different behavior that they had.
             </p>
-            <p>CTME is a problem setting and not an algorithm. It has two design problems.</p>
+            <p>
+                CTME is a problem setting and not an algorithm. The structure is not new:
+                <a href="https://arxiv.org/abs/1901.08492">feudal hierarchies</a> already have a manager that sends sub-goals to workers.
+                What CTME adds is the question: how much central information does a team need at test time, and how frequently, to recover from a change that it cannot infer locally?
+                It has two design problems.
+            </p>
 
             <h3>### Problem 1: agents that can follow</h3>
             <p>
@@ -933,7 +942,8 @@
             </p>
             <p>
                 If you think that I am wrong, I want to hear it.
-                Show me a long task with goals that change, in which a fully decentralized team stays as good as a team with a coordinator.
+                Show me a long task with goals that change and with team telemetry available,
+                in which a coordinator gives no net gain after we count its cost in messages, compute, and monitoring.
                 That result would change my mind.
             </p>
 
