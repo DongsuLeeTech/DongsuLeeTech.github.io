@@ -362,7 +362,7 @@
                       <img src="assets/division-of-labour.jpg" style="width: 70%;" alt="Adam Smith's pin factory">
                   </p>
                   <span class="fig-caption">
-                      Figure 1. Ten workers, 18 operations, 48,000 pins each day.
+                      <a href="https://en.wikipedia.org/wiki/Division_of_labour">Figure 1</a>. Ten workers, 18 operations, 48,000 pins each day.
                   </span>
               </div>
             </div>
@@ -509,6 +509,13 @@
                 A warehouse robot must stay out of the path of the other robots, and it must know which order is its own.
             </p>
             <p>
+                At these two levels, two things decide how well the team does. The first is how good each agent is at its own job.
+                The second is how well the coordinator plans: it must divide the work into pieces that do not depend on each other,
+                in the way that a good LLM orchestrator gives each worker an independent subtask.
+                The agents do not have to reason about each other.
+                Collaboration is different. There, each agent must itself reason about its partner at each step, and no plan from above can do this for it.
+            </p>
+            <p>
                 The clearest example is <a href="https://arxiv.org/abs/1906.08291">multi-agent path finding</a> (MAPF), and in particular its
                 <a href="https://arxiv.org/abs/2005.07371">lifelong</a> version, where each robot gets a new goal as soon as it reaches the last one.
                 MAPF is coexistence and cooperation and nothing else: do not collide, and go to your own goal.
@@ -540,13 +547,6 @@
                 There is no path for new team-level information to arrive.
                 In our paper we call this the <b>recoverability gap</b>.
             </p>
-            <p>
-                Here is a small example from the paper. \(N\) robots must each choose one of \(N\) lanes, and each lane has space for one robot.
-                If all robots use the same rule and cannot speak, each robot chooses a lane at random.
-                In a large team, a robot then collides about 63% of the time.
-                Now add a coordinator that does one thing: it gives each robot a lane number. The collisions go to zero.
-                The coordinator did not drive a robot. It sent one small message.
-            </p>
 
             <h3>A small cost now, or a large cost later</h3>
             <p>
@@ -575,7 +575,8 @@
             <h2>A failed robot is a coordination problem</h2>
             <p>
                 One reason to use a team is resilience. If one robot fails, the others continue.
-                But this is true only if the team can organize itself again.
+                This is the promise of every learned team, not only of CTME.
+                But the promise holds only if the team can organize itself again.
             </p>
             <p>
                 Think about the minutes after the failure. The work of the failed robot must go to a different robot.
@@ -855,10 +856,6 @@
                 </span>
               </div>
             </div>
-            <p>
-                You can also train the agents and the coordinator together, end to end.
-                I like the two-stage version better because each stage has a clean objective.
-            </p>
 
             <!-- ======================== SECTION 8 ======================== -->
             <h2>What I do not claim</h2>
@@ -893,6 +890,13 @@
                     <b>A language for signals.</b>
                     A signal must be <a href="https://arxiv.org/abs/1605.06676">compact</a>, and it can carry a tag for its age or its confidence.
                     We must also train the agents with signals that are absent or incorrect, so that a bad link does not break them.
+                </li>
+                <li>
+                    <b>Two stages that stay compatible.</b>
+                    If we update the agents with new skills, the frozen coordinator still speaks to the old ones. If we replace the coordinator, the agents must still understand it.
+                    We need an interface between the two that keeps them compatible with no retraining.
+                    In single-agent skill learning, a <a href="https://arxiv.org/abs/2509.20612">lazy learning interface</a> maps each subtask to the current skills at execution time,
+                    so the skills can grow and the policy above them stays valid.
                 </li>
                 <li>
                     <b>Coordinating foundation model.</b> This is the item that I am most excited about.
