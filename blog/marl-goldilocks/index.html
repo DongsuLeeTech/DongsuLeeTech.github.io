@@ -446,11 +446,12 @@
 
             <!-- ======================== SECTION 3 ======================== -->
             <h2>How decentralized execution became the default</h2>
-            <p>The history has three recipes.</p>
+            <p>Here is history of multi-agent control paradigm.</p>
             <p>
-                The first recipe was fully decentralized: decentralized training with <a href="https://arxiv.org/abs/2011.09533">decentralized execution</a> (DTDE).
-                Each agent learns alone and sees the other agents as a part of the environment. This is simple.
-                But the other agents also learn, so the environment changes under each learner, and the training is not stable.
+                The first was fully decentralized: decentralized training with <a href="https://arxiv.org/abs/2011.09533">decentralized execution</a> (DTDE).
+                Each agent learns alone and sees the other agents as a part of the environment.
+                This is simple, but it cannot get in team achievement.
+                Additionally, the other agents also learn, so the environment changes under each learner, and the training is not stable.
             </p>
             <p>
                 The second recipe was fully centralized: centralized training with centralized execution (CTCE).
@@ -459,8 +460,12 @@
                 Ten robots with five actions each have about ten million joint actions.
             </p>
             <p>
-                CTDE is the compromise. Train with all the information, then execute with local information only.
-                <a href="https://arxiv.org/abs/1706.02275">MADDPG</a>, <a href="https://arxiv.org/abs/1706.05296">VDN</a>, <a href="https://arxiv.org/abs/1803.11485">QMIX</a>, and <a href="https://arxiv.org/abs/2103.01955">MAPPO</a> all use this recipe. It made the training stable, and it kept each policy small.
+                As a midpoint, CTDE is the reasonable alternative. Train with all the information, then execute with local information only.
+                <a href="https://arxiv.org/abs/1706.02275">MADDPG</a>,
+                <a href="https://arxiv.org/abs/1706.05296">VDN</a>,
+                <a href="https://arxiv.org/abs/1803.11485">QMIX</a>,
+                and <a href="https://arxiv.org/abs/2103.01955">MAPPO</a> all use this recipe. It made the training stable, and it kept each policy small.
+                Additionally, each agent can learn how to achieve team goal.
             </p>
             <p>
                 CTDE was the correct model for its first problems.
@@ -473,9 +478,9 @@
                 In such a benchmark, nobody sees what occurs when the goal changes at a long horizon.
             </p>
             <p>
-                I call this the decentralized dream. A team with no leader, where order comes only from local rules, is a beautiful idea.
-                But a warehouse operator has full telemetry of the fleet, and CTDE tells the operator to discard it at test time.
-                Nothing in the warehouse makes this necessary. We put it in the model.
+                I call this the decentralized dream. It’s purely aspirational.
+                An operator has full telemetry of the local agent, and CTDE tells the operator to discard it at test time!
+                Definitely, nothing makes this necessary. Someone just started to put it in the problem setup, and inertia works.
             </p>
 
             <!-- ======================== SECTION 4 ======================== -->
