@@ -369,8 +369,7 @@
             <p>
                 Look at what the workers did not do.
                 They did not watch each other at each moment.
-                They also did not agree on the plan for the day among themselves.
-                Someone who could see the full shop set the roles, and set them again when an order changed or a worker was absent.
+                Meanwhile, the owner set the roles and set them again when an order changed or a worker was absent.
                 Smith does not write about that person, but no factory operates without one.
             </p>
             <p>
@@ -386,8 +385,9 @@
             <p>
                 I think this habit is wrong for the problems where MARL can be practical.
                 <b>If you can train a team centrally, you can usually also help it centrally while it works.</b>
-                In this post I explain why. I also describe a problem setting that keeps a small quantity of central help at test time.
-                We call it centralized training with mixed execution (CTME).
+                In this post, I explain why.
+<!--                I also describe a problem setting that keeps a small quantity of central help at test time.-->
+<!--                We call it centralized training with mixed execution (CTME).-->
             </p>
 
             <!-- ======================== SECTION 1 ======================== -->
@@ -396,18 +396,19 @@
                 I prefer to divide the purpose of "multi-agent system" into two different meanings.
             </p>
             <p>
-                First, the multi-agent system is the <b>setup</b>. The world gives it to you.
-                An <a href="https://www.tesla.com/autopilot">autonomous</a> <a href="https://waymo.com/">car</a> drives among other cars, and you control only one of them, or a small group.
+                First, the multi-agent system as a <b>setup</b>. This is what the world gives you.
+                As representative example, an <a href="https://www.tesla.com/autopilot">autonomous</a> <a href="https://waymo.com/">car</a> drives among other cars, and you control only one of them, or a small group.
                 You cannot train the other drivers, and you cannot send them commands.
-                And so the important question is robustness: can your agent operate safely with partners that it did not see before?
-                This is almost a single-agent problem in a hard environment (e.g.,
+                So the important question is robustness like "can an agent perform with novel partners?".
+                This is almost a single-agent learning problem in a multi-agent system (<i>e.g.</i>,
                 <a href="https://arxiv.org/abs/2003.02979">zero-shot coordination</a>
                 and <a href="https://arxiv.org/abs/2202.10450">ad hoc teamwork</a>).
             </p>
             <p>
-                In the second meaning, the multi-agent system is the <b>solver</b>. You have a job, and you choose to give it to a team.
-                One very large agent could do the job in principle. But a team has more capacity, and it continues to work when one member fails.
-                Here you own all the agents. You designed them, you trained them, and you can see all of them during their work.
+                In the second meaning, the multi-agent system as a <b>solver</b>.
+<!--                You have a job, and you choose to give it to a team.-->
+                A single agent could solve the problem in principle, but a team has more capacity and continues to work when one member fails.
+                Namely, you own all the agents. To achieve goal, you should design them, and you train them.
             </p>
             <div class="table-wrap">
               <table class="post-table">
@@ -415,10 +416,10 @@
                   <tr><th></th><th>Team as Setup</th><th>Team as Solver</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>Who controls the agents</td><td>You control one, or a few</td><td>You control all of them</td></tr>
-                  <tr><td>Main question</td><td>Is my agent robust to the other agents?</td><td>Does splitting the job across agents bring any benefit?</td></tr>
+                  <tr><td>How many agents do we control?</td><td>One or a few</td><td>All of them</td></tr>
+                  <tr><td>Main question</td><td>Is my agent robust to the other agents?</td><td>Does splitting the problem across agents bring any benefit?</td></tr>
                   <tr><td>Examples</td><td><a href="https://www.tesla.com/autopilot">Autonomous</a> <a href="https://waymo.com/">cars</a> in traffic</td><td><a href="https://en.wikipedia.org/wiki/Amazon_Robotics">Warehouse fleets</a>, <a href="https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/">cloud schedulers</a>, <a href="https://arxiv.org/abs/2308.08155">LLM agent teams</a></td></tr>
-                  <tr><td>Central view at test time</td><td>Not available</td><td>Available. The operator monitors the team.</td></tr>
+                  <tr><td>Central view at test time</td><td>Not available</td><td>Available via coordinator, communication, and so on. </td></tr>
                 </tbody>
               </table>
             </div>
@@ -427,17 +428,17 @@
             <!-- ======================== SECTION 2 ======================== -->
             <h2>Where does learning fit?</h2>
             <p>
-                A team that you use as a solver does not have to learn.
-                Planners and schedulers from operations research already operate many warehouses,
-                with no reinforcement learning at all.
-                So when is multi-agent <b>learning</b> worth its cost?
-            </p>
-            <p>
-                I think that the region is narrow. Learning is worth its cost when these three conditions are true:
+<!--                A team that you use as a solver does not have to learn.-->
+<!--                Planners and schedulers from operations research already operate many warehouses,-->
+<!--                with no reinforcement learning at all.-->
+                When and where is multi-agent <b>learning</b> worth its cost?
+<!--            </p>-->
+<!--            <p>-->
+                I think that the region is narrow. Learning is worth its cost when these conditions below are true:
             </p>
             <ul>
                 <li>One operator owns all the agents, gives them one shared goal, trains them centrally, and has telemetry of the team while it works.</li>
-                <li>The job is long, and the conditions change during it: new orders arrive, an aisle becomes blocked, a robot stops.</li>
+                <li>The problem is long, and the conditions change during it.</li>
                 <li>The local behavior is too complex to write by hand.</li>
             </ul>
             <p>
