@@ -386,12 +386,10 @@
                 I think this habit is wrong for the problems where MARL can be practical.
                 <b>If you can train a team centrally, you can usually also help it centrally while it works.</b>
                 In this post, I explain why.
-<!--                I also describe a problem setting that keeps a small quantity of central help at test time.-->
-<!--                We call it centralized training with mixed execution (CTME).-->
             </p>
 
             <!-- ======================== SECTION 1 ======================== -->
-            <h2>Is the team your problem or your tool?</h2>
+            <h2># Is the team your problem or your tool?</h2>
             <p>
                 I prefer to divide the purpose of "multi-agent system" into two different meanings.
             </p>
@@ -406,7 +404,6 @@
             </p>
             <p>
                 In the second meaning, the multi-agent system as a <b>solver</b>.
-<!--                You have a job, and you choose to give it to a team.-->
                 A single agent could solve the problem in principle, but a team has more capacity and continues to work when one member fails.
                 Namely, you own all the agents. To achieve goal, you should design them, and you train them.
             </p>
@@ -426,7 +423,7 @@
             <p>The remainder of this post is about the second group only.</p>
 
             <!-- ======================== SECTION 2 ======================== -->
-            <h2>Where does learning fit?</h2>
+            <h2># Where does learning fit?</h2>
             <p>
 <!--                A team that you use as a solver does not have to learn.-->
 <!--                Planners and schedulers from operations research already operate many warehouses,-->
@@ -449,7 +446,7 @@
             </p>
 
             <!-- ======================== SECTION 3 ======================== -->
-            <h2>How decentralized execution became the default</h2>
+            <h2># How decentralized execution became the default</h2>
             <p>Here is history of multi-agent control paradigm.</p>
             <p>
                 The first was fully decentralized: decentralized training with <a href="https://arxiv.org/abs/2011.09533">decentralized execution</a> (DTDE).
@@ -490,7 +487,7 @@
             </p>
 
             <!-- ======================== SECTION 4 ======================== -->
-            <h2>Do you collaborate with the next department?</h2>
+            <h2># Do you collaborate with the next department?</h2>
             <p>
                 Do you collaborate with the people in the other departments of your organization?
                 I mean real collaboration: at each moment, you adjust your work to what the other does at that moment.
@@ -521,7 +518,7 @@
                 A warehouse robot must stay out of the path of the other robots, and it must know which order is its own.
             </p>
             <p>
-                At these two levels, two things decide how well the team does. The first is how good each agent is at its own job.
+                At these two levels, two things decide how well the team does. The first is how good each agent is at its own subtask.
                 The second is how well the coordinator plans: it must divide the work into pieces that do not depend on each other,
                 in the way that a good LLM orchestrator gives each worker an independent subtask.
                 The agents need only light reasoning about each other, such as who gives way at a crossing.
@@ -542,7 +539,7 @@
             </p>
 
             <!-- ======================== SECTION 5 ======================== -->
-            <h2>Why did we remove the center?</h2>
+            <h2># Why did we remove the center?</h2>
             <p>
                 Think about how a company operates. The management sets the direction for the quarter.
                 Then the teams do their work with much freedom, and no manager controls each keystroke.
@@ -554,7 +551,7 @@
                 but only from what its local history shows.
                 Suppose that the goal shifts, or that an aisle far away becomes a bottleneck, and nothing in the local view changes.
                 Each agent continues to make decisions that look correct from its own local view.
-                Through a long job, these small decisions add up to a team that works against its own goal.
+                Over a long episode, these small decisions add up to a team that works against its own goal.
             </p>
             <p>
                 More training does not repair this, because the fault is not in the weights.
@@ -562,7 +559,7 @@
                 In our paper, we call this structural limit the <b>recoverability gap</b>.
             </p>
 
-            <h3>A small cost now, or a large cost later</h3>
+            <h3>### A small cost now, or a large cost later</h3>
             <p>
                 A coordinator has a cost. It adds overhead and delay, and it is one more part that can fail.
                 This is the reason that I do not ask for full central control.
@@ -571,47 +568,6 @@
                 But "no center" also has a cost. We pay it later, and we pay more.
                 Thomas Sowell's line is that there are no solutions, only trade-offs.
                 We do not choose the best option here. We choose the less bad one.
-            </p>
-            <p>
-                A book by Jack Kent,
-                <a href="https://www.dailywire.com/episode/there-s-no-such-thing-as-a-dragon">There's No Such Thing as a Dragon</a>.
-                A boy finds a dragon in his room. It is the size of a kitten.
-                His mother tells him that dragons do not exist, so the family ignores it.
-                Each time they ignore it, it grows, until it carries the house away on its back.
-                When someone at last admits that the dragon is there, it becomes small again.
-            </p>
-            <p>
-                A stale role is a small dragon. One coordinator message removes it when it is the size of a kitten.
-                Without that message, the team finds out when the house moves.
-            </p>
-
-            <!-- ======================== SECTION 6 ======================== -->
-            <h2>A failed robot is a coordination problem</h2>
-            <p>
-                One reason to use a team is resilience. If one robot fails, the others continue.
-                This is the promise of every learned team, not only of CTME.
-                But the promise holds only if the team can organize itself again.
-            </p>
-            <p>
-                Think about the minutes after the failure. The work of the failed robot must go to a different robot.
-                Possibly a new robot enters the floor, and it has no history with this team.
-                Who tells the new robot what the failed robot did? Who tells the old robots that the plan changed?
-                With local information only, nobody does. Each robot can only make a guess from what it sees near itself.
-            </p>
-            <p>
-                With a coordinator, a replacement is an ordinary event. The coordinator sees that robot 7 is gone.
-                It gives the role of robot 7 to the new robot, or it divides that work between the neighbors.
-                The agents do not have to learn a protocol with each possible new teammate.
-                They only have to obey a signal, and they learned that in training.
-            </p>
-            <p>
-                Our paper does not analyze this case. I add it here because I think that it is one of the strongest practical arguments.
-                A team that cannot replace a member has redundancy only on paper.
-            </p>
-            <p>
-                The opposite case is also important: what if the coordinator fails?
-                In CTME the agents keep their local policies. They hold the last signal that they received, and they continue to work.
-                In our toy simulation, the team lost some performance when we removed the coordinator, but the agents stayed in operation.
             </p>
 
             <!-- ======================== SECTION 7 ======================== -->
@@ -800,9 +756,9 @@
                 The agents did not learn new behavior at test time. The coordinator selected a different behavior that they had.
             </p>
             <p>
-                CTME is a problem setting and not an algorithm. The structure is not new:
-                <a href="https://arxiv.org/abs/1901.08492">feudal hierarchies</a> already have a manager that sends sub-goals to workers.
-                What CTME adds is the question: how much central information does a team need at test time, and how frequently, to recover from a change that it cannot infer locally?
+                CTME is a problem setting and not an algorithm.
+                What CTME adds is the question:
+                how much central information does a team need at test time, and how frequently, to recover from a change that it cannot infer locally?
                 It has two design problems.
             </p>
 
@@ -876,8 +832,31 @@
               </div>
             </div>
 
+            <!-- ======================== SECTION 7b ======================== -->
+            <h2># Why use a team at all?</h2>
+            <p>
+                Nobody needs a team for its own sake I believe. We split a task across agents because the split buys something.
+                I see two things that it buys, efficiency and resilience. A coordinator at test time helps each of them, in a different way.
+            </p>
+            <p>
+                <b>Efficiency.</b> Many agents finish the work sooner than one, but only if their pieces of the work stay independent.
+                In a long episode the good split changes: orders arrive in new places, and one aisle gets busy while another goes empty.
+                A split that was fixed in training slowly becomes a bad one. A coordinator can divide the work again from time to time,
+                so that the team stays close to the throughput that the number of agents promises, through the whole episode and not only at the start.
+            </p>
+            <p>
+                <b>Resilience.</b> If one member fails, the others continue, but the work of that member does not move to them by itself.
+                A coordinator sees the gap and gives the work to a neighbor, or to a new robot that has no history with this team.
+                The new robot does not need a protocol for each possible teammate; it only needs to follow a signal, which it learned in training.
+                Our paper does not analyze replacement, so I keep this as a hypothesis to test, not as a result.
+            </p>
+            <p>
+                The same holds in reverse. If the coordinator stops, the agents keep their local policies and continue to work.
+                In our toy simulation the team lost some performance without the coordinator, but it did not stop, so a center adds a gain without adding a single point of total failure.
+            </p>
+
             <!-- ======================== SECTION 8 ======================== -->
-            <h2>What I do not claim</h2>
+            <h2># What I do not claim</h2>
             <p>
                 Please do not read this post as "CTDE is dead". CTDE stays correct when the agents interact weakly or the link is not reliable; it is the large-\(k\) end of CTME.
                 If there is no central monitor, as in traffic, CTME does not apply, and a task that needs true collaboration at each step can need more than a slow signal.
@@ -887,7 +866,7 @@
             </p>
 
             <!-- ======================== SECTION 9 ======================== -->
-            <h2>What research do we need?</h2>
+            <h2># What research do we need?</h2>
             <p>Here is my list. Some items are from the paper, and some are more speculative.</p>
             <ul>
                 <li>
