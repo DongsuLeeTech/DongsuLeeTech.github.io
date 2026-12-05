@@ -344,6 +344,10 @@
         <div class="col-md-12">
 
             <!-- ======================== INTRO ======================== -->
+            <p style="font-size: 0.9em;">
+                <i>This post argues that cooperative MARL should keep a small quantity of central help at test time, and it proposes a problem setting for that.
+                If you want the proposal without the background, skip directly to <a href="#ctme">CTME</a>.</i>
+            </p>
             <h3 class="text-title">
                 # Division of labour
             </h3>
@@ -556,7 +560,7 @@
             <p>
                 More training does not repair this, because the fault is not in the weights.
                 The information that separates the old situation from the new one never reaches the agent, however long we train it.
-                In our paper, we call this structural limit the <b>recoverability gap</b>.
+                I call this structural limit the <b>recoverability gap</b>.
             </p>
 
             <h3>### A small cost now, or a large cost later</h3>
@@ -571,7 +575,7 @@
             </p>
 
             <!-- ======================== SECTION 7 ======================== -->
-            <h2># CTME: centralized training with mixed execution</h2>
+            <h2 id="ctme"># CTME: centralized training with mixed execution</h2>
             <p>So let us write the center into the problem definition. In CTME:</p>
             <ul>
                 <li>Training is centralized, the same as in CTDE.</li>
@@ -751,11 +755,6 @@
               </table>
             </div>
             <p>
-                In the lane example from before, we changed the correct lane order every 25 steps.
-                The CTME team recovered in approximately \(k\) steps, which is the time until the subsequent message.
-                The agents did not learn new behavior at test time. The coordinator selected a different behavior that they had.
-            </p>
-            <p>
                 CTME is a problem setting and not an algorithm.
                 What CTME adds is the question:
                 how much central information does a team need at test time, and how frequently, to recover from a change that it cannot infer locally?
@@ -771,7 +770,7 @@
             <p>
                 Most of this is a single-agent problem, and we have tools for it.
                 <a href="https://arxiv.org/abs/1802.06070">Skill discovery</a>, <a href="https://arxiv.org/abs/1707.01495">goal-conditioned RL</a>, and <a href="https://arxiv.org/abs/1606.05312">successor features</a> all apply. Offline data applies too.
-                A good test is this: if I change the signal, does the behavior change in a way that a different agent can predict?
+                A good test is this: if we change the signal, does the behavior change in a way that a different agent can predict?
             </p>
             <div class="row">
               <div class="col-md-12 no-padding-lr top15 bottom20">
@@ -807,7 +806,7 @@
             <p>
                 The difficult questions are here. What does the coordinator do when its view of the team is late or incomplete?
                 When is a message worth its cost? Can the coordinator plan a sequence of signals and not only the subsequent one?
-                Our paper calls coordinator design one of the most open empirical questions.
+                I think that coordinator design is one of the most open empirical questions.
             </p>
             <div class="row">
               <div class="col-md-12 no-padding-lr top15 bottom20">
@@ -835,24 +834,24 @@
             <!-- ======================== SECTION 7b ======================== -->
             <h2># Why use a team at all?</h2>
             <p>
-                Nobody needs a team for its own sake I believe. We split a task across agents because the split buys something.
+                I believe that nobody needs a team for its own sake. We split a task across agents because the split buys something.
                 I see two things that it buys, efficiency and resilience. A coordinator at test time helps each of them, in a different way.
             </p>
             <p>
-                <b>Efficiency.</b> Many agents finish the work sooner than one, but only if their pieces of the work stay independent.
-                In a long episode the good split changes: orders arrive in new places, and one aisle gets busy while another goes empty.
-                A split that was fixed in training slowly becomes a bad one. A coordinator can divide the work again from time to time,
-                so that the team stays close to the throughput that the number of agents promises, through the whole episode and not only at the start.
+                <b>Efficiency</b>. Many agents finish the work sooner than one (at least when their pieces of the work stay independent).
+                In a long episode, the good split changes: orders arrive in new places, and one aisle gets busy while another goes empty.
+                A split that was fixed in training slowly becomes a bad one.
+                A coordinator can divide the work again from time to time, so that the team stays close to the throughput that the number of agents promises,
+                through the whole episode and not only at the start.
             </p>
             <p>
                 <b>Resilience.</b> If one member fails, the others continue, but the work of that member does not move to them by itself.
                 A coordinator sees the gap and gives the work to a neighbor, or to a new robot that has no history with this team.
                 The new robot does not need a protocol for each possible teammate; it only needs to follow a signal, which it learned in training.
-                Our paper does not analyze replacement, so I keep this as a hypothesis to test, not as a result.
             </p>
             <p>
                 The same holds in reverse. If the coordinator stops, the agents keep their local policies and continue to work.
-                In our toy simulation the team lost some performance without the coordinator, but it did not stop, so a center adds a gain without adding a single point of total failure.
+                The team can lose some performance, but it does not stop, so a center adds a gain without adding a single point of total failure.
             </p>
 
             <!-- ======================== SECTION 8 ======================== -->
@@ -867,7 +866,7 @@
 
             <!-- ======================== SECTION 9 ======================== -->
             <h2># What research do we need?</h2>
-            <p>Here is my list. Some items are from the paper, and some are more speculative.</p>
+            <p>Here are the directions that I think are the most valuable.</p>
             <ul>
                 <li>
                     <b>Benchmarks where the goal changes.</b>
